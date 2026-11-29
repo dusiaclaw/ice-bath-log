@@ -515,7 +515,19 @@ window.I18N={
 "Open Language": "Sprache öffnen",
 "Staying safe": "Sicher bleiben",
 "Never swim alone. Get out when you feel cold, numb or start to shiver a lot.": "Schwimm nie allein. Steig aus, wenn dir kalt wird, du taub wirst oder stark zu zittern beginnst.",
-"The suggested times are a rule of thumb, not medical advice.": "Die vorgeschlagenen Zeiten sind eine Faustregel, kein medizinischer Rat."
+"The suggested times are a rule of thumb, not medical advice.": "Die vorgeschlagenen Zeiten sind eine Faustregel, kein medizinischer Rat.",
+"Tap a name when that person gets out": "Tippe auf den Namen, wenn die Person aus dem Wasser steigt",
+"Stop all": "Alle stoppen",
+"{0} · tap to undo": "{0} · antippen zum Rückgängigmachen",
+"Say a name with the stop word, or “all” with it": "Sag einen Namen mit dem Stoppwort oder «alle» dazu",
+"Longest time in the water (mm:ss)": "Längste Zeit im Wasser (mm:ss)",
+"Club logo": "Vereinslogo",
+"How do I time several people?": "Wie messe ich die Zeit für mehrere Personen?",
+"Tap a name when that person gets out. The timer runs until the last person is out. While someone is still in, tap a stopped name to undo.": "Tippe auf den Namen, wenn die Person aussteigt. Die Uhr läuft, bis die letzte Person draussen ist. Solange noch jemand im Wasser ist, kannst du einen gestoppten Namen antippen, um das rückgängig zu machen.",
+"By voice, say the name with the stop word, or “all” with it to stop everyone. For the last person the stop word is enough.": "Per Sprache: Sag den Namen mit dem Stoppwort oder «alle» dazu, um alle zu stoppen. Für die letzte Person reicht das Stoppwort.",
+"New: when several people dip together, each one has their own stop button. The timer runs until the last person is out, and each time is saved per person.": "Neu: Bei Gruppen-Eisbädern hat jede Person eine eigene Stopp-Taste. Die Uhr läuft, bis die letzte Person draussen ist, und jede Zeit wird pro Person gespeichert.",
+"Voice stop in a group: say the name with the stop word, or “all” with it.": "Sprachstopp in der Gruppe: Sag den Namen mit dem Stoppwort oder «alle» dazu.",
+"The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name.": "Das Vereinslogo steht jetzt oben auf der Startseite, über der Wassertemperatur. Das App-Symbol bleibt neben dem App-Namen."
 },
 "fr": {
 "Home": "Accueil",
@@ -1032,7 +1044,19 @@ window.I18N={
 "Open Language": "Ouvrir Langue",
 "Staying safe": "Rester en sécurité",
 "Never swim alone. Get out when you feel cold, numb or start to shiver a lot.": "Ne nage jamais seul. Sors quand tu as froid, que tu t’engourdis ou que tu commences à beaucoup trembler.",
-"The suggested times are a rule of thumb, not medical advice.": "Les durées suggérées sont une règle approximative, pas un avis médical."
+"The suggested times are a rule of thumb, not medical advice.": "Les durées suggérées sont une règle approximative, pas un avis médical.",
+"Tap a name when that person gets out": "Touche un nom quand la personne sort",
+"Stop all": "Tout arrêter",
+"{0} · tap to undo": "{0} · toucher pour annuler",
+"Say a name with the stop word, or “all” with it": "Dis un nom avec le mot d’arrêt, ou « tous » avec",
+"Longest time in the water (mm:ss)": "Temps le plus long dans l’eau (mm:ss)",
+"Club logo": "Logo du club",
+"How do I time several people?": "Comment chronométrer plusieurs personnes ?",
+"Tap a name when that person gets out. The timer runs until the last person is out. While someone is still in, tap a stopped name to undo.": "Touche un nom quand la personne sort. Le chrono tourne jusqu’à la sortie de la dernière personne. Tant que quelqu’un est dans l’eau, touche un nom arrêté pour annuler.",
+"By voice, say the name with the stop word, or “all” with it to stop everyone. For the last person the stop word is enough.": "À la voix, dis le nom avec le mot d’arrêt, ou « tous » avec pour arrêter tout le monde. Pour la dernière personne, le mot d’arrêt suffit.",
+"New: when several people dip together, each one has their own stop button. The timer runs until the last person is out, and each time is saved per person.": "Nouveau : à plusieurs, chaque personne a son bouton d’arrêt. Le chrono tourne jusqu’à la sortie de la dernière, et chaque temps est enregistré par personne.",
+"Voice stop in a group: say the name with the stop word, or “all” with it.": "Arrêt vocal en groupe : dis le nom avec le mot d’arrêt, ou « tous » avec.",
+"The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name.": "Le logo du club s’affiche en haut de l’accueil, au-dessus de la température de l’eau. L’icône de l’app reste à côté de son nom."
 },
 "it": {
 "Home": "Home",
@@ -1549,6 +1573,18 @@ window.I18N={
 "Open Language": "Apri Lingua",
 "Staying safe": "Restare al sicuro",
 "Never swim alone. Get out when you feel cold, numb or start to shiver a lot.": "Non nuotare mai da solo. Esci quando senti freddo, intorpidimento o inizi a tremare molto.",
-"The suggested times are a rule of thumb, not medical advice.": "I tempi suggeriti sono una regola pratica, non un consiglio medico."
+"The suggested times are a rule of thumb, not medical advice.": "I tempi suggeriti sono una regola pratica, non un consiglio medico.",
+"Tap a name when that person gets out": "Tocca un nome quando la persona esce",
+"Stop all": "Ferma tutti",
+"{0} · tap to undo": "{0} · tocca per annullare",
+"Say a name with the stop word, or “all” with it": "Di un nome con la parola di stop, o «tutti» insieme",
+"Longest time in the water (mm:ss)": "Tempo più lungo in acqua (mm:ss)",
+"Club logo": "Logo del club",
+"How do I time several people?": "Come cronometro più persone?",
+"Tap a name when that person gets out. The timer runs until the last person is out. While someone is still in, tap a stopped name to undo.": "Tocca un nome quando la persona esce. Il timer va finché non esce l’ultima. Finché qualcuno è in acqua, tocca un nome fermato per annullare.",
+"By voice, say the name with the stop word, or “all” with it to stop everyone. For the last person the stop word is enough.": "A voce, di il nome con la parola di stop, o «tutti» insieme per fermare tutti. Per l’ultima persona basta la parola di stop.",
+"New: when several people dip together, each one has their own stop button. The timer runs until the last person is out, and each time is saved per person.": "Novità: in gruppo ogni persona ha il proprio pulsante di stop. Il timer va finché non esce l’ultima e ogni tempo è salvato per persona.",
+"Voice stop in a group: say the name with the stop word, or “all” with it.": "Stop vocale in gruppo: di il nome con la parola di stop, o «tutti» insieme.",
+"The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name.": "Il logo del club ora è in cima alla schermata principale, sopra la temperatura dell’acqua. L’icona dell’app resta accanto al nome."
 }
 };

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3 (2026-11-29)
+- New: when several people dip together, each one has their own stop button. The timer runs until the last person is out, and each time is saved per person.
+- Voice stop in a group: say the name with the stop word, or “all” with it.
+- The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name.
+
 ## v2.2 (2026-11-08)
 - New: app language in Settings › Language – Automatic (follows your phone), English, Deutsch, Français or Italiano. The app offers to switch the voice language and stop words with it.
 - New: Help & FAQ at the bottom of Settings – microphone problems, stop word, water temperature, new phone, install and more, with shortcuts to the right page.
