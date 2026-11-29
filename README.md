@@ -1,6 +1,6 @@
 # Ice Bath Log
 
-A small installable web app for cold-water swimming clubs: current water and air temperature for your own spot, a daily dip suggestion, a timed dip recorder (walk-to-water countdown, in-water timer (separate stop for each person in a group), **voice stop** so you don't need to touch the wet screen), per-person statistics and an optional shared Google Sheet.
+A small installable web app for cold-water swimming clubs: current water and air temperature for your own spot, a daily dip suggestion, a timed dip recorder (walk-to-water countdown, in-water timer (in a group, one stop per person while the clock keeps running), **voice stop** so you don't need to touch the wet screen), per-person statistics and an optional shared Google Sheet.
 
 No account, no ads, no tracking. Data stays on the phone unless you set up the Sheet.
 

@@ -2,8 +2,8 @@
   "version": "2.3",
   "date": "2026-11-29",
   "notes": [
-    "New: when several people dip together, each one has their own stop button. The timer runs until the last person is out, and each time is saved per person.",
-    "Voice stop in a group: say the name with the stop word, or “all” with it.",
+    "New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved.",
+    "At the end, move the names up or down to match the times.",
     "The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name."
   ]
 }
