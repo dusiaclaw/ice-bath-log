@@ -612,7 +612,10 @@ window.I18N={
 "Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Dieses Eisbad löschen? Es wird bei der nächsten Synchronisierung auch in den Tab „Archived“ der gemeinsamen Tabelle verschoben.",
 "Delete this dip from this phone?": "Dieses Eisbad von diesem Handy löschen?",
 "Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Deine Tabelle nutzt ein älteres Skript, daher bleiben gelöschte Eisbäder in der Tabelle. Kopiere das neue Skript unten in Apps Script und wähle dann Bereitstellen › Bereitstellungen verwalten › Bearbeiten › Version: Neue Version › Bereitstellen. Die URL bleibt gleich.",
-"Update the sheet script to remove deleted dips – see Settings": "Aktualisiere das Tabellen-Skript, um gelöschte Eisbäder zu entfernen – siehe Einstellungen"
+"Update the sheet script to remove deleted dips – see Settings": "Aktualisiere das Tabellen-Skript, um gelöschte Eisbäder zu entfernen – siehe Einstellungen",
+"Your sheet uses an older script, so club details are not shared and deleted dips may stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Deine Tabelle nutzt ein älteres Skript, daher werden Club-Angaben nicht geteilt und gelöschte Eisbäder bleiben eventuell in der Tabelle. Kopiere das neue Skript unten in Apps Script und wähle dann Bereitstellen › Bereitstellungen verwalten › Bearbeiten › Version: Neue Version › Bereitstellen. Die URL bleibt gleich.",
+"Update the sheet script – see Settings › Shared Sheet": "Tabellen-Skript aktualisieren – siehe Einstellungen › Gemeinsame Tabelle",
+"Shared with the other phones through the shared sheet.": "Wird über die gemeinsame Tabelle mit den anderen Handys geteilt."
 },
 "fr": {
 "Home": "Accueil",
@@ -885,16 +888,16 @@ window.I18N={
 "Not synced yet – tap to sync": "Pas encore synchronisé – touche pour synchroniser",
 "The app syncs by itself when it opens and within a few minutes after a dip.": "L’app se synchronise toute seule à l’ouverture et quelques minutes après un bain.",
 "Connect another phone": "Connecter un autre téléphone",
-"Scan this code with the other phone’s camera, or send the link. The other phone is connected to the same sheet straight away.": "Scanne ce code avec l’appareil photo de l’autre téléphone, ou envoie le lien. L’autre téléphone est aussitôt connecté au même tableau.",
+"Scan this code with the other phone’s camera, or send the link. The other phone is connected to the same sheet straight away.": "Scanne ce code avec l’appareil photo de l’autre téléphone, ou envoie le lien. L’autre téléphone est aussitôt connecté à la même feuille.",
 "Share link": "Partager le lien",
 "QR code could not be shown. Use Share link instead.": "Le code QR ne peut pas être affiché. Utilise Partager le lien.",
 "Join my ice bath log: open this link on your phone.": "Rejoins mon journal de bains glacés : ouvre ce lien sur ton téléphone.",
 "Link copied – paste it into a message": "Lien copié – colle-le dans un message",
 "This join link is not valid": "Ce lien d’invitation n’est pas valide",
-"Already connected to this shared sheet": "Déjà connecté à ce tableau partagé",
-"Connect to the shared sheet?": "Se connecter au tableau partagé ?",
-"Dips from this phone will be uploaded to the shared sheet, and dips from the other phones will show up here.": "Les bains de ce téléphone seront envoyés dans le tableau partagé, et ceux des autres téléphones apparaîtront ici.",
-"This replaces the sheet you are connected to now.": "Cela remplace le tableau auquel tu es connecté.",
+"Already connected to this shared sheet": "Déjà connecté à cette feuille partagée",
+"Connect to the shared sheet?": "Se connecter à la feuille partagée ?",
+"Dips from this phone will be uploaded to the shared sheet, and dips from the other phones will show up here.": "Les bains de ce téléphone seront envoyés dans la feuille partagée, et ceux des autres téléphones apparaîtront ici.",
+"This replaces the sheet you are connected to now.": "Cela remplace la feuille à laquelle tu es connecté.",
 "Connect": "Connecter",
 "Connected. Finish the setup and the dips will sync.": "Connecté. Termine la configuration et les bains seront synchronisés.",
 "Copy script": "Copier le script",
@@ -1223,10 +1226,13 @@ window.I18N={
 "Water below 5°C": "Eau sous 5°C",
 "Water below 3°C": "Eau sous 3°C",
 "10 minutes in one dip": "10 minutes en un bain",
-"Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Supprimer ce bain ? Il sera aussi déplacé dans l’onglet « Archived » du tableau partagé à la prochaine synchronisation.",
+"Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Supprimer ce bain ? Il sera aussi déplacé dans l’onglet « Archived » de la feuille partagée à la prochaine synchronisation.",
 "Delete this dip from this phone?": "Supprimer ce bain de ce téléphone ?",
-"Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Ton tableau utilise un ancien script, les bains supprimés y restent donc. Copie le nouveau script ci-dessous dans Apps Script, puis choisis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même.",
-"Update the sheet script to remove deleted dips – see Settings": "Mets à jour le script du tableau pour retirer les bains supprimés – voir Paramètres"
+"Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Ta feuille utilise un ancien script, les bains supprimés y restent donc. Copie le nouveau script ci-dessous dans Apps Script, puis choisis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même.",
+"Update the sheet script to remove deleted dips – see Settings": "Mets à jour le script de la feuille pour retirer les bains supprimés – voir Paramètres",
+"Your sheet uses an older script, so club details are not shared and deleted dips may stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Ta feuille utilise un ancien script : les infos du club ne sont pas partagées et les bains supprimés peuvent y rester. Copie le nouveau script ci-dessous dans Apps Script, puis choisis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même.",
+"Update the sheet script – see Settings › Shared Sheet": "Mets à jour le script de la feuille – voir Paramètres › Feuille partagée",
+"Shared with the other phones through the shared sheet.": "Partagé avec les autres téléphones via la feuille partagée."
 },
 "it": {
 "Home": "Home",
@@ -1840,6 +1846,9 @@ window.I18N={
 "Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Eliminare questo bagno? Verrà spostato anche nella scheda «Archived» del foglio condiviso alla prossima sincronizzazione.",
 "Delete this dip from this phone?": "Eliminare questo bagno da questo telefono?",
 "Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Il tuo foglio usa uno script vecchio, quindi i bagni eliminati restano nel foglio. Copia il nuovo script qui sotto in Apps Script, poi scegli Esegui il deployment › Gestisci deployment › Modifica › Versione: Nuova versione › Esegui il deployment. L’URL resta lo stesso.",
-"Update the sheet script to remove deleted dips – see Settings": "Aggiorna lo script del foglio per rimuovere i bagni eliminati – vedi Impostazioni"
+"Update the sheet script to remove deleted dips – see Settings": "Aggiorna lo script del foglio per rimuovere i bagni eliminati – vedi Impostazioni",
+"Your sheet uses an older script, so club details are not shared and deleted dips may stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Il tuo foglio usa uno script vecchio: i dati del club non vengono condivisi e i bagni eliminati possono restare nel foglio. Copia il nuovo script qui sotto in Apps Script, poi scegli Esegui il deployment › Gestisci deployment › Modifica › Versione: Nuova versione › Esegui il deployment. L’URL resta lo stesso.",
+"Update the sheet script – see Settings › Shared Sheet": "Aggiorna lo script del foglio – vedi Impostazioni › Foglio condiviso",
+"Shared with the other phones through the shared sheet.": "Condiviso con gli altri telefoni tramite il foglio condiviso."
 }
 };

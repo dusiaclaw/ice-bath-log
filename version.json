@@ -1,8 +1,9 @@
 {
-  "version": "2.3.3",
+  "version": "2.4",
   "date": "2026-12-05",
   "notes": [
-    "Deleting a dip now also removes it from the shared sheet: the rows move to a new Archived tab (with the date and who deleted it), and the dip disappears from the other phones at their next sync.",
-    "This needs the new sheet script: copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same. The app tells you if the sheet still uses the old script."
+    "Club details are now shared through the shared sheet: club name, club logo, swimming spot and the member list are kept in a new Club tab, so every connected phone shows the same. If two phones change the same detail, the latest change wins.",
+    "The first phone that syncs after the update fills the Club tab; the other phones take the club details from there and add any members the sheet does not have yet.",
+    "This needs the new sheet script (version 3): copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same."
   ]
 }
