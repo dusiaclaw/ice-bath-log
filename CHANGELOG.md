@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.4.2 (2026-12-05)
+- New: invite link. The master phone shares an invite (Settings › Club › Invite members). A new phone that opens it does not see the new-club questions: it loads the club from the shared sheet (name, logo, swimming spot, members, dip defaults and all past dips) and only asks who you are.
+- No link at hand? The first screen of a new phone has a field to paste the invite link.
+- History now also shows the dips of the other phones from the shared sheet, and Statistics opens on the whole club when a sheet is connected.
+- Fix: club details (for example the logo) that never reached the shared sheet are now uploaded again at the next sync. A sync only counts as done when the sheet script confirms it saved the club details.
+
 ## v2.4.1 (2026-12-05)
 - New: master phone (Settings › Club). Make one phone the master with a club PIN: club name, logo, swimming spot, members and dip defaults on all phones follow it. Other phones send their changes as suggestions, and the master accepts or rejects them. Another phone can take over with the PIN.
 - Club changes are now ordered by the sheet’s clock, so a phone with a wrong clock no longer loses its changes.

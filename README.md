@@ -10,6 +10,8 @@ Open the app's web address in Chrome → menu → **Install app**. Microphone (v
 ## First start
 The app asks for your club name (and optional logo), your city and lake, and the club members. Everything can be changed later in **Settings**.
 
+**Joining an existing club:** open the invite link from the club's master phone (Settings › Club › Invite members, or the QR code in Settings › Shared Sheet). The new phone skips these questions: it loads the club name, logo, swimming spot, members, dip defaults and all past dips from the shared sheet and only asks who you are. The link can also be pasted on the first screen.
+
 ## Shared Google Sheet (optional)
 Settings › Shared Sheet explains the one-time Apps Script setup. Then connect the other phones with the QR code or share link on the same page. The app syncs by itself when it opens, when it comes back to the screen and a few minutes after a dip (dips saved without signal are retried). Anyone with the web-app URL can read and add rows, so share it only inside the club.
 
