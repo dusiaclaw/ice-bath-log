@@ -543,7 +543,6 @@ The suggested times are a rule of thumb, not medical advice. ||| Die vorgeschlag
 {0} of {1} out – press STOP for each person ||| {0} von {1} draussen – drücke STOPP für jede Person ||| {0} sur {1} sortis – appuie sur STOP pour chaque personne ||| {0} di {1} usciti – premi STOP per ogni persona
 Undo last stop ||| Letzten Stopp rückgängig ||| Annuler le dernier arrêt ||| Annulla l’ultimo stop
 Stop all remaining ||| Alle übrigen stoppen ||| Arrêter tous les restants ||| Ferma tutti i rimanenti
-Times are listed in the order of the stops. Move the names up or down to match. ||| Die Zeiten stehen in der Reihenfolge der Stopps. Schiebe die Namen passend nach oben oder unten. ||| Les temps suivent l’ordre des arrêts. Monte ou descends les noms pour les faire correspondre. ||| I tempi seguono l’ordine degli stop. Sposta i nomi su o giù per abbinarli.
 Move up ||| Nach oben ||| Monter ||| Sposta su
 Move down ||| Nach unten ||| Descendre ||| Sposta giù
 Longest time in the water (mm:ss) ||| Längste Zeit im Wasser (mm:ss) ||| Temps le plus long dans l’eau (mm:ss) ||| Tempo più lungo in acqua (mm:ss)
@@ -554,3 +553,53 @@ At the end, move the names up or down to match the times. You can also edit the 
 New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved. ||| Neu: Bei Gruppen-Eisbädern läuft die Uhr nach dem ersten Stopp weiter. Drücke STOPP (oder sag das Stoppwort) einmal pro Person; jede Zeit wird gespeichert. ||| Nouveau : en groupe, le chrono continue après le premier arrêt. Appuie sur STOP (ou dis le mot d’arrêt) une fois par personne ; chaque temps est enregistré. ||| Novità: in gruppo il timer continua dopo il primo stop. Premi STOP (o di la parola di stop) una volta per persona; ogni tempo viene salvato.
 At the end, move the names up or down to match the times. ||| Am Ende schiebst du die Namen passend zu den Zeiten nach oben oder unten. ||| À la fin, monte ou descends les noms pour les faire correspondre aux temps. ||| Alla fine, sposta i nomi su o giù per abbinarli ai tempi.
 The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name. ||| Das Vereinslogo steht jetzt oben auf der Startseite, über der Wassertemperatur. Das App-Symbol bleibt neben dem App-Namen. ||| Le logo du club s’affiche en haut de l’accueil, au-dessus de la température de l’eau. L’icône de l’app reste à côté de son nom. ||| Il logo del club ora è in cima alla schermata principale, sopra la temperatura dell’acqua. L’icona dell’app resta accanto al nome.
+Today ||| Heute ||| Aujourd’hui ||| Oggi
+Tomorrow ||| Morgen ||| Demain ||| Domani
+Plan a dip · next 7 days ||| Eisbad planen · nächste 7 Tage ||| Planifier un bain · 7 prochains jours ||| Pianifica un bagno · prossimi 7 giorni
+Sunrise {0} · sunset {1} ||| Sonnenaufgang {0} · Sonnenuntergang {1} ||| Lever du soleil {0} · coucher {1} ||| Alba {0} · tramonto {1}
+Best: {0}–{1} · feels like {2}°C · wind {3} km/h · {4}% rain ||| Beste Zeit: {0}–{1} · gefühlt {2}°C · Wind {3} km/h · {4}% Regen ||| Meilleur créneau : {0}–{1} · ressenti {2}°C · vent {3} km/h · {4}% de pluie ||| Orario migliore: {0}–{1} · percepita {2}°C · vento {3} km/h · {4}% di pioggia
+Water {0}°C ||| Wasser {0}°C ||| Eau {0}°C ||| Acqua {0}°C
+Water ~{0}°C (estimate – the lake model covers 48 h) ||| Wasser ~{0}°C (Schätzung – das Seemodell reicht 48 Std.) ||| Eau ~{0}°C (estimation – le modèle du lac couvre 48 h) ||| Acqua ~{0}°C (stima – il modello del lago copre 48 ore)
+Share this time ||| Zeit teilen ||| Partager ce créneau ||| Condividi l’orario
+Per hour: feels-like °C, rain chance %, wind km/h. Daylight only. ||| Pro Stunde: gefühlte °C, Regenwahrscheinlichkeit %, Wind km/h. Nur bei Tageslicht. ||| Par heure : ressenti °C, risque de pluie %, vent km/h. Uniquement de jour. ||| Per ora: °C percepiti, probabilità di pioggia %, vento km/h. Solo di giorno.
+No daylight hours left on this day. ||| Heute bleibt kein Tageslicht mehr. ||| Il ne reste plus de lumière du jour ce jour-là. ||| Non restano ore di luce in questo giorno.
+No good slot this day – thunderstorm, strong wind or heavy rain. ||| Kein gutes Zeitfenster an diesem Tag – Gewitter, starker Wind oder viel Regen. ||| Aucun bon créneau ce jour-là – orage, vent fort ou forte pluie. ||| Nessun orario buono in questo giorno – temporale, vento forte o pioggia intensa.
+Refresh to load the full 7-day forecast. ||| Aktualisieren, um die ganze 7-Tage-Vorhersage zu laden. ||| Actualisez pour charger les prévisions complètes sur 7 jours. ||| Aggiorna per caricare le previsioni complete a 7 giorni.
+Plan copied – paste it into a message ||| Plan kopiert – in eine Nachricht einfügen ||| Plan copié – à coller dans un message ||| Piano copiato – incollalo in un messaggio
+Ice bath on {0}, {1}–{2}? Feels like {3}°C, wind {4} km/h, {5}% rain, water {6}. ||| Eisbaden am {0}, {1}–{2}? Gefühlt {3}°C, Wind {4} km/h, {5}% Regen, Wasser {6}. ||| Bain glacé le {0}, {1}–{2} ? Ressenti {3}°C, vent {4} km/h, {5}% de pluie, eau {6}. ||| Bagno nel ghiaccio {0}, {1}–{2}? Percepita {3}°C, vento {4} km/h, {5}% di pioggia, acqua {6}.
+Each slot is one STOP, in the order people got out. Move the names up or down so each person sits next to their time. ||| Jeder Platz ist ein STOPP, in der Reihenfolge, in der alle rausgingen. Verschiebe die Namen nach oben oder unten, bis jede Person neben ihrer Zeit steht. ||| Chaque ligne correspond à un STOP, dans l’ordre de sortie. Déplacez les noms vers le haut ou le bas pour que chacun soit à côté de son temps. ||| Ogni riga è uno STOP, nell’ordine di uscita. Sposta i nomi su o giù finché ognuno è accanto al proprio tempo.
+Last out · {0} ||| Zuletzt raus · {0} ||| Dernier sorti · {0} ||| Ultimo fuori · {0}
+Out no. {0} · {1} ||| Nr. {0} raus · {1} ||| Sorti n° {0} · {1} ||| Fuori n. {0} · {1}
+{0} (longest time above) ||| {0} (längste Zeit oben) ||| {0} (temps le plus long ci-dessus) ||| {0} (tempo più lungo sopra)
+Say the time every minute and at each stop ||| Zeit jede Minute und bei jedem Stopp ansagen ||| Annoncer le temps chaque minute et à chaque arrêt ||| Annuncia il tempo ogni minuto e a ogni stop
+1 minute ||| 1 Minute ||| 1 minute ||| 1 minuto
+{0} minutes {1} seconds ||| {0} Minuten {1} Sekunden ||| {0} minutes {1} secondes ||| {0} minuti {1} secondi
+1 minute {0} seconds ||| 1 Minute {0} Sekunden ||| 1 minute {0} secondes ||| 1 minuto {0} secondi
+{0} minutes ||| {0} Minuten ||| {0} minutes ||| {0} minuti
+{0} seconds ||| {0} Sekunden ||| {0} secondes ||| {0} secondi
+Number {0} out, {1} ||| Nummer {0} raus, {1} ||| Numéro {0} sorti, {1} ||| Numero {0} fuori, {1}
+Last out, {0}. Well done ||| Alle raus, {0}. Gut gemacht ||| Dernier sorti, {0}. Bravo ||| Ultimo fuori, {0}. Ben fatto
+{0}. Well done ||| {0}. Gut gemacht ||| {0}. Bravo ||| {0}. Ben fatto
+Streaks & challenges ||| Serien & Herausforderungen ||| Séries & défis ||| Serie e sfide
+Weekly streak ||| Wochenserie ||| Série hebdo ||| Serie settimanale
+Best streak ||| Beste Serie ||| Meilleure série ||| Serie migliore
+Coldest dip ||| Kältestes Bad ||| Bain le plus froid ||| Bagno più freddo
+Longest dip ||| Längstes Bad ||| Bain le plus long ||| Bagno più lungo
+{0} wk ||| {0} Wo. ||| {0} sem. ||| {0} sett.
+{0} weeks in a row – keep going! ||| {0} Wochen in Folge – weiter so! ||| {0} semaines d’affilée – continuez ! ||| {0} settimane di fila – continua così!
+Dip next week to start a streak. ||| Bade nächste Woche, um eine Serie zu starten. ||| Baignez-vous la semaine prochaine pour lancer une série. ||| Fai un bagno la prossima settimana per iniziare una serie.
+No dip this week yet – go before Sunday to keep your {0}-week streak. ||| Diese Woche noch kein Bad – geh vor Sonntag, um deine {0}-Wochen-Serie zu halten. ||| Pas encore de bain cette semaine – allez-y avant dimanche pour garder votre série de {0} semaines. ||| Ancora nessun bagno questa settimana – vai prima di domenica per mantenere la serie di {0} settimane.
+Dip this week to start a streak. ||| Bade diese Woche, um eine Serie zu starten. ||| Baignez-vous cette semaine pour lancer une série. ||| Fai un bagno questa settimana per iniziare una serie.
+Season {0} (1 Nov – 31 Mar) ||| Saison {0} (1. Nov. – 31. März) ||| Saison {0} (1er nov. – 31 mars) ||| Stagione {0} (1 nov – 31 mar)
+starts 1 November ||| beginnt am 1. November ||| commence le 1er novembre ||| inizia il 1° novembre
+{0} dips, best week {1} ||| {0} Bäder, beste Woche {1} ||| {0} bains, meilleure semaine {1} ||| {0} bagni, settimana migliore {1}
+missed a week – try next season ||| eine Woche verpasst – nächste Saison ||| semaine manquée – la saison prochaine ||| settimana persa – la prossima stagione
+First dip of the season ||| Erstes Bad der Saison ||| Premier bain de la saison ||| Primo bagno della stagione
+10 dips this season ||| 10 Bäder diese Saison ||| 10 bains cette saison ||| 10 bagni questa stagione
+25 dips this season ||| 25 Bäder diese Saison ||| 25 bains cette saison ||| 25 bagni questa stagione
+A dip every week (Nov–Mar) ||| Jede Woche ein Bad (Nov.–März) ||| Un bain chaque semaine (nov.–mars) ||| Un bagno ogni settimana (nov–mar)
+A dip in every month (Nov–Mar) ||| Jeden Monat ein Bad (Nov.–März) ||| Un bain chaque mois (nov.–mars) ||| Un bagno ogni mese (nov–mar)
+60 minutes in the water this season ||| 60 Minuten im Wasser diese Saison ||| 60 minutes dans l’eau cette saison ||| 60 minuti in acqua questa stagione
+Water below 5°C ||| Wasser unter 5°C ||| Eau sous 5°C ||| Acqua sotto 5°C
+Water below 3°C ||| Wasser unter 3°C ||| Eau sous 3°C ||| Acqua sotto 3°C
+10 minutes in one dip ||| 10 Minuten in einem Bad ||| 10 minutes en un bain ||| 10 minuti in un bagno

@@ -51,7 +51,8 @@ input[type=checkbox]{width:auto}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}label.row{color:var(--ink);font-size:15px}
 .warn{background:var(--warnbg);border-left:4px solid var(--over);padding:8px 10px;border-radius:8px;margin:6px 0;font-size:14px}
 .good{background:var(--goodbg);border-left:4px solid var(--ok);padding:8px 10px;border-radius:8px;margin:6px 0;font-size:14px}
-.hours{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.hr{min-width:58px;text-align:center;background:var(--card2);border-radius:12px;padding:8px 4px;font-size:13px}.hr b{display:block;font-size:16px}.hr.best{outline:2px solid var(--ok)}
+.hours{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.hr{min-width:58px;text-align:center;background:var(--card2);border-radius:12px;padding:8px 4px;font-size:13px}.hr b{display:block;font-size:16px}.hr.best{outline:2px solid var(--ok)}.hr.r0{border-bottom:3px solid var(--red)}.hr.r1{border-bottom:3px solid var(--over)}.hr.r2{border-bottom:3px solid var(--ok)}
+.days{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.dayb{min-width:66px;text-align:center;background:var(--card2);border:2px solid transparent;border-radius:12px;padding:8px 4px;font-size:13px;color:var(--ink)}.dayb.on{border-color:var(--acc)}.dayb b{display:block;font-size:15px}.dayb .rt{display:block;height:4px;border-radius:2px;margin:4px 8px 0}.rt.r0{background:var(--red)}.rt.r1{background:var(--over)}.rt.r2{background:var(--ok)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--card2);border-radius:14px;padding:10px}.stat b{font-size:22px;display:block}
 .hb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;font-weight:600}.hb .ic{font-size:30px;color:var(--acc2)}
@@ -59,6 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;t
 pre{background:var(--field);border-radius:10px;padding:10px;font-size:11px;overflow:auto;max-height:220px;white-space:pre-wrap}
 .seg{display:flex;background:var(--field);border-radius:12px;overflow:hidden;border:1px solid var(--line)}.seg button{flex:1;border-radius:0;background:none;padding:9px;font-size:14px}.seg button.on{background:var(--acc);color:var(--onacc);font-weight:600}
 .mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);margin:8px 0;padding:14px;border-radius:14px}.mi .ic{color:var(--acc2);font-size:22px}.mi span{flex:1}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}.badge{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:12px;padding:8px;font-size:13px;opacity:.6}.badge.on{opacity:1;outline:2px solid var(--ok)}.badge .be{font-size:22px}
 .pcard{background:var(--card2);border-radius:14px;padding:10px;margin:8px 0}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;padding:0}.sw.on{border-color:var(--ink)}
 #spmap{height:280px;border-radius:14px;margin-top:10px;overflow:hidden;position:relative;isolation:isolate;background:var(--card2)}
@@ -103,8 +105,8 @@ pre{background:var(--field);border-radius:10px;padding:10px;font-size:11px;overf
 <script>
 'use strict';
 const APP_NAME='Ice Bath Log';
-const APP_VERSION='2.3';
-/*CHANGELOG*/const CHANGELOG=[{"v": "2.3", "date": "2026-11-29", "notes": ["New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved.", "At the end, move the names up or down to match the times.", "The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name."]},{"v":"2.2","date":"2026-11-08","notes":["New: app language in Settings › Language – Automatic (follows your phone), English, Deutsch, Français or Italiano. The app offers to switch the voice language and stop words with it.","New: Help & FAQ at the bottom of Settings – microphone problems, stop word, water temperature, new phone, install and more, with shortcuts to the right page.","The first-time setup also follows your phone’s language."]},{"v":"2.1","date":"2026-11-08","notes":["Settings › Backup: new full backup (dips, members, settings, club logo and all photos in one file) and Restore backup, to move the app to a new phone.","First-time setup now offers Restore backup, so a new phone can skip the questions.","Fixed: results in Settings › Permissions & tests (Allow and Test) now stay on screen instead of disappearing."]},{"v":"2.0","date":"2026-11-08","notes":["Settings › Water temperature source: choose Automatic, lake model, measuring station, average of both, or typed by hand, with the current readings side by side.","Advanced conditions (button on Conditions): 48-hour water, air and wind curves, readings of all sources, whole-lake coldest/average/warmest, temperature by depth, sunrise, sunset, UV and rain.","Settings › Permissions & tests: allow and test microphone, voice recognition, sound, screen-on and camera. Offered once after first-time setup.","Measuring stations are now read through the data feed (the direct call was blocked by browsers).","Fixed: the dip wrap-up screen no longer jumps back to the top when you tap a feeling or Standing/Swimming.","Fixed: voice keyword now asks for microphone access first, so Chrome shows the permission prompt."]},{"v":"1.9","date":"2026-11-08","notes":["Water temperature now works for every lake of the Alplakes service, not only Lake Zurich: the hourly data job publishes all lakes and the app picks the ones near your swimming spot. Lakes outside the service can still be used with hand-entered temperatures."]},{"v":"1.8","date":"2026-11-08","notes":["Fixed: on the dip wrap-up screen the feeling icons no longer push the page out of the window."]},{"v":"1.7","date":"2026-11-08","notes":["Privacy: Test connection no longer contains a built-in example location; without a saved spot it tests the middle of Lake Zurich."]},{"v":"1.6","date":"2026-11-08","notes":["Water temperature fixed: phones may not read the lake service directly, so an hourly job in the GitHub repo now publishes the lake temperatures and the app reads them from there. Spots saved as \"lake not listed\" are linked to their lake again."]},{"v":"1.5","date":"2026-11-08","notes":["New app icon (lake at dawn). It is also shown in the top bar and in About when no club logo is set."]},{"v":"1.4","date":"2026-11-08","notes":["Settings › Test connection: calls every data source from your phone and shows the exact answer or error.","Settings › Install app on this phone."]},{"v":"1.3","date":"2026-11-08","notes":["Water temperature: the lake model is now linked reliably (the app uses the nearest model point and tells you how far it is); a spot saved without a lake is repaired automatically; measuring stations without temperature data are no longer used."]},{"v":"1.2","date":"2026-11-08","notes":["Swimming spot: a map with a draggable pin (or tap the map) to place your exact spot; weather and lake data follow the pin."]},{"v":"1.1","date":"2026-11-08","notes":["Top bar shows the app name with its version; burger menu stays at the top right."]},{"v":"1.0","date":"2026-11-08","notes":["First release: water and air temperature for your own swimming spot, daily dip suggestions, timed dips with a walk-to-water countdown and voice stop, standing or swimming per person, photos, statistics, optional shared Google Sheet.","First-time setup for club name, logo, city and lake, and members.","Themes, light/dark mode, icon style, backups, license and changelog in Settings. Update pop-up when a new version is available."]}];/*END*/
+const APP_VERSION='2.3.1';
+/*CHANGELOG*/const CHANGELOG=[{"v":"2.3.1","date":"2026-12-05","notes":["New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.","The 48-hour charts in Advanced conditions still show 48 hours.","New: spoken time – the phone says each full minute in the water and each person's stop time (\"Number 1 out, 4 minutes\"). Switch off in Settings › Dip defaults.","New: Statistics › Streaks & challenges – weekly streak, best streak, coldest and longest dip, and season badges (1 Nov – 31 Mar).","Group dip wrap-up: each person slot now shows its stop time (Out no. 1 · 04:00, Last out · 10:00), so it is clear where to move each name."]},{"v": "2.3", "date": "2026-11-29", "notes": ["New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved.", "At the end, move the names up or down to match the times.", "The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name."]},{"v":"2.2","date":"2026-11-08","notes":["New: app language in Settings › Language – Automatic (follows your phone), English, Deutsch, Français or Italiano. The app offers to switch the voice language and stop words with it.","New: Help & FAQ at the bottom of Settings – microphone problems, stop word, water temperature, new phone, install and more, with shortcuts to the right page.","The first-time setup also follows your phone’s language."]},{"v":"2.1","date":"2026-11-08","notes":["Settings › Backup: new full backup (dips, members, settings, club logo and all photos in one file) and Restore backup, to move the app to a new phone.","First-time setup now offers Restore backup, so a new phone can skip the questions.","Fixed: results in Settings › Permissions & tests (Allow and Test) now stay on screen instead of disappearing."]},{"v":"2.0","date":"2026-11-08","notes":["Settings › Water temperature source: choose Automatic, lake model, measuring station, average of both, or typed by hand, with the current readings side by side.","Advanced conditions (button on Conditions): 48-hour water, air and wind curves, readings of all sources, whole-lake coldest/average/warmest, temperature by depth, sunrise, sunset, UV and rain.","Settings › Permissions & tests: allow and test microphone, voice recognition, sound, screen-on and camera. Offered once after first-time setup.","Measuring stations are now read through the data feed (the direct call was blocked by browsers).","Fixed: the dip wrap-up screen no longer jumps back to the top when you tap a feeling or Standing/Swimming.","Fixed: voice keyword now asks for microphone access first, so Chrome shows the permission prompt."]},{"v":"1.9","date":"2026-11-08","notes":["Water temperature now works for every lake of the Alplakes service, not only Lake Zurich: the hourly data job publishes all lakes and the app picks the ones near your swimming spot. Lakes outside the service can still be used with hand-entered temperatures."]},{"v":"1.8","date":"2026-11-08","notes":["Fixed: on the dip wrap-up screen the feeling icons no longer push the page out of the window."]},{"v":"1.7","date":"2026-11-08","notes":["Privacy: Test connection no longer contains a built-in example location; without a saved spot it tests the middle of Lake Zurich."]},{"v":"1.6","date":"2026-11-08","notes":["Water temperature fixed: phones may not read the lake service directly, so an hourly job in the GitHub repo now publishes the lake temperatures and the app reads them from there. Spots saved as \"lake not listed\" are linked to their lake again."]},{"v":"1.5","date":"2026-11-08","notes":["New app icon (lake at dawn). It is also shown in the top bar and in About when no club logo is set."]},{"v":"1.4","date":"2026-11-08","notes":["Settings › Test connection: calls every data source from your phone and shows the exact answer or error.","Settings › Install app on this phone."]},{"v":"1.3","date":"2026-11-08","notes":["Water temperature: the lake model is now linked reliably (the app uses the nearest model point and tells you how far it is); a spot saved without a lake is repaired automatically; measuring stations without temperature data are no longer used."]},{"v":"1.2","date":"2026-11-08","notes":["Swimming spot: a map with a draggable pin (or tap the map) to place your exact spot; weather and lake data follow the pin."]},{"v":"1.1","date":"2026-11-08","notes":["Top bar shows the app name with its version; burger menu stays at the top right."]},{"v":"1.0","date":"2026-11-08","notes":["First release: water and air temperature for your own swimming spot, daily dip suggestions, timed dips with a walk-to-water countdown and voice stop, standing or swimming per person, photos, statistics, optional shared Google Sheet.","First-time setup for club name, logo, city and lake, and members.","Themes, light/dark mode, icon style, backups, license and changelog in Settings. Update pop-up when a new version is available."]}];/*END*/
 const ICONS=/*ICONS*/{"home": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />", "snowflake": "<path d=\"M10 4l2 1l2 -1\" /> <path d=\"M12 2v6.5l3 1.72\" /> <path d=\"M17.928 6.268l.134 2.232l1.866 1.232\" /> <path d=\"M20.66 7l-5.629 3.25l.01 3.458\" /> <path d=\"M19.928 14.268l-1.866 1.232l-.134 2.232\" /> <path d=\"M20.66 17l-5.629 -3.25l-2.99 1.738\" /> <path d=\"M14 20l-2 -1l-2 1\" /> <path d=\"M12 22v-6.5l-3 -1.72\" /> <path d=\"M6.072 17.732l-.134 -2.232l-1.866 -1.232\" /> <path d=\"M3.34 17l5.629 -3.25l-.01 -3.458\" /> <path d=\"M4.072 9.732l1.866 -1.232l.134 -2.232\" /> <path d=\"M3.34 7l5.629 3.25l2.99 -1.738\" />", "chart-bar": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M4 20h14\" />", "history": "<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "arrow-left": "<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />", "check": "<path d=\"M5 12l5 5l10 -10\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "cloud-upload": "<path d=\"M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1\" /> <path d=\"M9 15l3 -3l3 3\" /> <path d=\"M12 12l0 9\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "microphone": "<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />", "info-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "list-details": "<path d=\"M13 5h8\" /> <path d=\"M13 9h5\" /> <path d=\"M13 15h8\" /> <path d=\"M13 19h5\" /> <path d=\"M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "download": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />", "thermometer": "<path d=\"M19 5a2.828 2.828 0 0 1 0 4l-8 8h-4v-4l8 -8a2.828 2.828 0 0 1 4 0\" /> <path d=\"M16 7l-1.5 -1.5\" /> <path d=\"M13 10l-1.5 -1.5\" /> <path d=\"M10 13l-1.5 -1.5\" /> <path d=\"M7 17l-3 3\" />", "wind": "<path d=\"M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24\" /> <path d=\"M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24\" /> <path d=\"M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />", "scale": "<path d=\"M7 20l10 0\" /> <path d=\"M6 6l6 -1l6 1\" /> <path d=\"M12 3l0 17\" /> <path d=\"M9 12l-3 -6l-3 6a3 3 0 0 0 6 0\" /> <path d=\"M21 12l-3 -6l-3 6a3 3 0 0 0 6 0\" />", "world": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />", "help-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 16v.01\" /> <path d=\"M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\" />"}/*ENDICONS*/;
 const EMO={home:'🏠',snowflake:'❄️','chart-bar':'📊',history:'🕘',settings:'⚙️','menu-2':'☰',x:'✕','arrow-left':'←',check:'✓',plus:'＋',trash:'🗑',refresh:'⟳',users:'👥',palette:'🎨','cloud-upload':'☁️',photo:'🖼️',camera:'📷',microphone:'🎙️','info-circle':'ℹ️','file-text':'📄','list-details':'📋','device-floppy':'💾',download:'⬇️',upload:'⬆️',thermometer:'🌡️',wind:'💨','map-pin':'📍',search:'🔍',user:'👤',flame:'🔥',scale:'⚖️',world:'🌍','help-circle':'❓'};
 
@@ -127,7 +129,7 @@ function ic(n,cls=''){if(S.settings.iconStyle==='emoji')return `<span class="ic 
 
 /* ====== state ====== */
 const LS='ice-bath-log-v1', ACTIVE='ice-bath-log-active';
-const DEF={club:{name:'',logo:''},spot:null,setupDone:false,lastSeen:'',theme:'ice',mode:'auto',waterSource:'auto',iconStyle:'icons',prepSec:60,targetMode:'auto',targetSec:180,keywords:'stop, out, done',lang:'en-US',voice:true,beep:true,sheetUrl:'',lastSync:0,me:'',lastStyle:{}};
+const DEF={club:{name:'',logo:''},spot:null,setupDone:false,lastSeen:'',theme:'ice',mode:'auto',waterSource:'auto',iconStyle:'icons',prepSec:60,targetMode:'auto',targetSec:180,keywords:'stop, out, done',lang:'en-US',voice:true,beep:true,sheetUrl:'',lastSync:0,sayMin:true,me:'',lastStyle:{}};
 let S=(()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');const st=Object.assign({},DEF,j.settings);st.club=Object.assign({},DEF.club,(j.settings||{}).club);return{members:j.members||[],dips:j.dips||[],club:j.club||[],cache:j.cache||{},manual:j.manual||null,settings:st}}catch{return{members:[],dips:[],club:[],cache:{},manual:null,settings:{...DEF}}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Storage full – export a backup!')}};
 /* ====== language ====== */
@@ -313,7 +315,7 @@ async function fetchBafu(){
 }
 async function fetchWx(){
   const sp=S.settings.spot;if(!sp)throw new Error('no location set');
-  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${sp.lat}&longitude=${sp.lng}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m&daily=sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=2&wind_speed_unit=kmh`);
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${sp.lat}&longitude=${sp.lng}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m&daily=sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7&wind_speed_unit=kmh`);
   if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json(),h=j.hourly;
   return{t:Date.now(),air:j.current.temperature_2m,feels:j.current.apparent_temperature,wind:j.current.wind_speed_10m,code:j.current.weather_code,day:j.current.is_day,
     hours:h.time.map((t,i)=>({t:+new Date(t),air:h.temperature_2m[i],feels:h.apparent_temperature[i],pop:h.precipitation_probability[i],code:h.weather_code[i],wind:h.wind_speed_10m[i],gust:h.wind_gusts_10m?h.wind_gusts_10m[i]:null})),
@@ -373,7 +375,7 @@ function bestHour(){
   const h=S.cache.wx?.hours;if(!h)return null;const now=Date.now(),d=new Date();
   const ok=x=>{const hr=new Date(x.t).getHours();return hr>=8&&hr<=17&&x.code<95&&(x.pop??0)<60};
   let c=h.filter(x=>x.t>now-36e5&&new Date(x.t).getDate()===d.getDate()&&ok(x)),today=true;
-  if(!c.length){c=h.filter(x=>x.t>now&&ok(x));today=false}
+  if(!c.length){c=h.filter(x=>x.t>now&&x.t<now+48*36e5&&ok(x));today=false}
   if(!c.length)return null;c.sort((a,b)=>b.feels-a.feels);return{...c[0],today};
 }
 
@@ -381,6 +383,41 @@ function bestHour(){
 function localRows(){const r=[];for(const d of S.dips)for(const p of d.people)r.push({key:d.id+'|'+p.name,dipId:d.id,ts:d.ts,name:p.name,sec:p.sec||d.durationSec,style:p.style,water:d.water,air:d.air,feeling:d.feeling});return r}
 function allRows(scope){const m=new Map();if(scope==='club')for(const c of S.club)m.set(String(c.key),{key:String(c.key),dipId:String(c.dipId),ts:+c.timestamp,name:String(c.name),sec:+c.seconds,style:c.style,water:c.waterC===''?null:+c.waterC,air:c.airC===''?null:+c.airC,feeling:c.feeling});for(const r of localRows())m.set(r.key,r);return[...m.values()].sort((a,b)=>a.ts-b.ts)}
 let statScope='mine';
+/* ====== streaks & challenges ====== */
+const wkStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return +d};
+function seasonOf(ts){const d=new Date(ts),y=d.getMonth()>=9?d.getFullYear():d.getFullYear()-1;return{y,from:+new Date(y,10,1),to:+new Date(y+1,3,1),label:y+'/'+String(y+1).slice(2)}}
+function streakHtml(rows){
+  const me=S.settings.me,mine=me&&rows.some(r=>r.name===me)?rows.filter(r=>r.name===me):rows;
+  const dips=[...new Set(mine.map(r=>r.dipId))].map(id=>{const rs=mine.filter(r=>r.dipId===id);return{ts:rs[0].ts,sec:Math.max(...rs.map(r=>r.sec)),water:rs[0].water}}).sort((a,b)=>a.ts-b.ts);
+  if(!dips.length)return '';
+  const W=7*864e5,weeks=new Set(dips.map(d=>wkStart(d.ts))),now=Date.now(),thisW=wkStart(now);
+  let cur=0,w=weeks.has(thisW)?thisW:thisW-W;while(weeks.has(w)){cur++;w=wkStart(w-W/2)}
+  let best=0,run=0,prev=null;for(const x of [...weeks].sort((a,b)=>a-b)){run=prev!=null&&wkStart(x-W/2)===prev?run+1:1;best=Math.max(best,run);prev=x}
+  const perWeek={};dips.forEach(d=>{const k=wkStart(d.ts);perWeek[k]=(perWeek[k]||0)+1});const maxWeek=Math.max(...Object.values(perWeek));
+  const cw=dips.filter(d=>d.water!=null).sort((a,b)=>a.water-b.water)[0],lg=[...dips].sort((a,b)=>b.sec-a.sec)[0];
+  const se=seasonOf(now),sd=dips.filter(d=>d.ts>=se.from&&d.ts<se.to),inSeason=now>=se.from;
+  const sw=new Set(sd.map(d=>wkStart(d.ts))),allW=[];for(let x=wkStart(se.from+6*864e5);x<se.to;x=wkStart(x+W*1.5))allW.push(x);
+  const pastW=allW.filter(x=>x<thisW),months=[10,11,0,1,2],mDone=months.filter(m=>sd.some(d=>new Date(d.ts).getMonth()===m)).length;
+  const sTot=sd.reduce((a,d)=>a+d.sec,0),sMin=sd.filter(d=>d.water!=null).reduce((a,d)=>Math.min(a,d.water),99);
+  const B=[
+    ['❄️','First dip of the season',sd.length>=1,null],
+    ['🔟','10 dips this season',sd.length>=10,[sd.length,10]],
+    ['🏅','25 dips this season',sd.length>=25,[sd.length,25]],
+    ['🗓️','A dip every week (Nov–Mar)',allW.length&&allW.every(x=>sw.has(x)),[sw.size,allW.length],pastW.some(x=>!sw.has(x))],
+    ['📅','A dip in every month (Nov–Mar)',mDone===5,[mDone,5]],
+    ['⏱️','60 minutes in the water this season',sTot>=3600,[Math.floor(sTot/60),60]],
+    ['🥶','Water below 5°C',sMin<5,null],
+    ['🧊','Water below 3°C',sMin<3,null],
+    ['💪','10 minutes in one dip',sd.some(d=>d.sec>=600),null]];
+  const badge=([e,t,ok,pr,lost])=>`<div class="badge ${ok?'on':''}"><span class="be">${ok?e:'🔒'}</span><span>${esc(tr(t))}${!ok&&pr?`<span class="sub" style="display:block">${lost?tr('missed a week – try next season'):pr[0]+' / '+pr[1]}</span>`:''}</span></div>`;
+  const tip=weeks.has(thisW)?(cur>1?T('{0} weeks in a row – keep going!',cur):T('Dip next week to start a streak.')):(cur?T('No dip this week yet – go before Sunday to keep your {0}-week streak.',cur):T('Dip this week to start a streak.'));
+  return `<div class="card"><h2>${tr('Streaks & challenges')}${mine!==rows?' · '+esc(me):''}</h2>
+  <div class="grid"><div class="stat">${tr('Weekly streak')}<b>${cur} ${ic('flame')}</b></div><div class="stat">${tr('Best streak')}<b>${T('{0} wk',best)}</b></div>
+  <div class="stat">${tr('Coldest dip')}<b>${cw?cw.water.toFixed(1)+'°C':'–'}</b><span class="sub">${cw?fmtDate(cw.ts):''}</span></div><div class="stat">${tr('Longest dip')}<b>${fmt(lg.sec)}</b><span class="sub">${fmtDate(lg.ts)}</span></div></div>
+  <div class="${weeks.has(thisW)?'good':'warn'}" style="margin-top:10px">${tip}</div>
+  <div class="sub" style="margin:10px 0 6px">${T('Season {0} (1 Nov – 31 Mar)',se.label)}${inSeason?'':' · '+tr('starts 1 November')} · ${T('{0} dips, best week {1}',sd.length,maxWeek)}</div>
+  <div class="badges">${B.map(badge).join('')}</div></div>`;
+}
 function statsHtml(){
   const rows=statScope==='club'?allRows('club'):localRows().sort((a,b)=>a.ts-b.ts);
   const dips=[...new Set(rows.map(r=>r.dipId))].map(id=>{const rs=rows.filter(r=>r.dipId===id);return{id,ts:rs[0].ts,sec:Math.max(...rs.map(r=>r.sec)),water:rs[0].water}});
@@ -392,6 +429,7 @@ function statsHtml(){
   ${!rows.length?'<div class="card sub">No dips recorded yet.</div>':`
   <div class="grid"><div class="stat">Dips<b>${dips.length}</b></div><div class="stat">Time in water<b>${tot>=3600?Math.floor(tot/3600)+' h '+pad(Math.floor(tot%3600/60))+' m':fmt(tot)}</b></div>
   <div class="stat">Coldest water<b>${cold==null?'–':cold.toFixed(1)+'°C'}</b></div><div class="stat">Avg water<b>${avg==null?'–':avg.toFixed(1)+'°C'}</b></div></div>
+  ${streakHtml(rows)}
   <div class="card"><h2>Season chart</h2>${chart(dips.slice(-30))}<div class="sub">Bars: duration · line: water °C</div></div>
   <div class="card"><h2>Who’s who</h2><table><tr><th>Name</th><th>Dips</th><th>Total</th><th>Best</th><th>Coldest</th><th>${ic('flame')}</th></tr>
   ${per.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.c}</td><td>${fmt(p.tot)}</td><td>${fmt(p.max)}</td><td>${p.cold==null?'–':p.cold.toFixed(1)+'°'}</td><td>${p.sw}</td></tr>`).join('')}</table><div class="sub">Last column: swims (not just standing).</div></div>`}`;
@@ -485,9 +523,57 @@ function condHtml(){
    ${c.alp&&c.alp.series.length?`<div class="sub" style="margin-top:8px">Model forecast: ${forecastTxt(c.alp.series)}</div>`:''}</div>
   <div class="card"><div class="row sp"><div><div class="sub">Air</div><div class="big" style="font-size:44px">${wx?wx.air.toFixed(1):'–'}<small>°C</small></div></div><div style="font-size:40px">${wx?wxIcon(wx.code):''}</div></div>
    <div class="sub">${wx?`Feels like ${wx.feels.toFixed(0)}° · wind ${Math.round(wx.wind)} km/h · ${ago(wx.t)}`:(c.errors&&c.errors.wx?'Weather: '+esc(c.errors.wx):'no data')}</div>${wx?hoursHtml(wx):''}</div>
+  ${planHtml(wx)}
   <div class="card"><h2>Today’s dip</h2>${sg.lines.map(l=>`<div class="${l.c}">${l.t}</div>`).join('')}</div>
   <button class="wide" style="margin-bottom:10px" data-a="adv">${ic('chart-bar')} Advanced conditions</button>
   <div class="sub" style="text-align:center">Water: Alplakes (EPFL/Eawag) and BAFU via existenz.ch · Weather: Open-Meteo</div>`;
+}
+/* ====== 7-day dip planner ====== */
+let planDay=0;
+const dg=v=>Math.round(v)||0;
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hrating=x=>(x.code>=95||(x.pop??0)>=70||x.wind>=35||(x.gust??0)>=60)?0:((x.pop??0)>=40||x.wind>=22||x.feels<-3)?1:2;
+const hscore=x=>hrating(x)===0?-99:x.feels-(x.pop??0)*0.06-Math.max(0,x.wind-8)*0.35;
+function planDays(wx){
+  const now=Date.now(),map=new Map(),out=[];
+  for(const h of wx.hours){const k=dkey(h.t);if(!map.has(k))map.set(k,[]);map.get(k).push(h)}
+  for(const [k,hs] of map){
+    const dl=(wx.daily||[]).find(d=>d.date===k),sr=dl?+new Date(dl.sunrise):null,ss=dl?+new Date(dl.sunset):null;
+    const hrs=hs.filter(h=>sr!=null?(h.t>=sr-18e5&&h.t+36e5<=ss+18e5):(new Date(h.t).getHours()>=8&&new Date(h.t).getHours()<=16)).filter(h=>h.t+36e5>now);
+    let best=null;
+    const pairs=hrs.map((a,i)=>[a,hrs[i+1]&&hrs[i+1].t-a.t===36e5?hrs[i+1]:null]);
+    for(const single of [false,true]){
+      for(const [a,b] of pairs){if(!single&&!b)continue;const set=b?[a,b]:[a],sc=set.reduce((q,x)=>q+hscore(x),0)/set.length;
+        if(set.some(x=>hrating(x)===0))continue;if(!best||sc>best.sc)best={sc,t:a.t,end:a.t+set.length*36e5,set,feels:set.reduce((q,x)=>q+x.feels,0)/set.length,wind:Math.max(...set.map(x=>x.wind)),pop:Math.max(...set.map(x=>x.pop??0)),code:a.code,rating:Math.min(...set.map(hrating))}}
+      if(best)break}
+    out.push({key:k,t:hs[0].t,hrs,best,dl});
+  }
+  return out;
+}
+function waterAtTime(t){
+  const a=S.cache.alp;
+  if(a&&a.series&&a.series.length>1&&t<=a.series[a.series.length-1].t+36e5){let c=a.series[0];for(const p of a.series)if(Math.abs(p.t-t)<Math.abs(c.t-t))c=p;return{v:c.v,est:false}}
+  const w=waterNow();return w?{v:w.v,est:true}:null;
+}
+const hh=t=>pad(new Date(t).getHours())+':00';
+function dayLabel(d,i){return i===0?tr('Today'):i===1?tr('Tomorrow'):new Date(d.t).toLocaleDateString(loc(),{weekday:'short',day:'numeric'})}
+function planHtml(wx){
+  if(!wx||!wx.hours||!wx.hours.length)return '';
+  const days=planDays(wx);if(!days.length)return '';
+  if(planDay>=days.length)planDay=0;
+  const d=days[planDay],b=d.best,wa=b?waterAtTime(b.t):null;
+  const chips=days.map((x,i)=>`<button class="dayb ${i===planDay?'on':''}" data-a="planday" data-v="${i}"><span class="sub">${esc(dayLabel(x,i))}</span><b>${x.best?hh(x.best.t).slice(0,2)+'h':'–'}</b>${x.best?wxIcon(x.best.code)+' '+dg(x.best.feels)+'°':'·'}<span class="rt r${x.best?x.best.rating:0}"></span></button>`).join('');
+  const strip=d.hrs.length?`<div class="hours" style="margin-top:10px">${d.hrs.map(h=>`<div class="hr r${hrating(h)} ${b&&h.t>=b.t&&h.t<b.end?'best':''}">${pad(new Date(h.t).getHours())}h<b>${dg(h.feels)}°</b>${wxIcon(h.code)}<br><span class="sub">${h.pop??0}%<br>${Math.round(h.wind)}</span></div>`).join('')}</div><div class="sub" style="margin-top:4px">Per hour: feels-like °C, rain chance %, wind km/h. Daylight only.</div>`:`<div class="sub" style="margin-top:8px">No daylight hours left on this day.</div>`;
+  const sun=d.dl?`<div class="sub">${T('Sunrise {0} · sunset {1}',d.dl.sunrise.slice(11,16),d.dl.sunset.slice(11,16))}</div>`:'';
+  const sum=b?`<div class="${b.rating===2?'good':'warn'}">${T('Best: {0}–{1} · feels like {2}°C · wind {3} km/h · {4}% rain',hh(b.t),hh(b.end),dg(b.feels),Math.round(b.wind),b.pop)}${wa?'<br>'+(wa.est?T('Water ~{0}°C (estimate – the lake model covers 48 h)',wa.v.toFixed(1)):T('Water {0}°C',wa.v.toFixed(1))):''}</div><button class="wide" data-a="planshare">${ic('upload')} Share this time</button>`:(d.hrs.length?`<div class="warn">No good slot this day – thunderstorm, strong wind or heavy rain.</div>`:'');
+  return `<div class="card"><h2>Plan a dip · next 7 days</h2><div class="days">${chips}</div>${sun}${sum}${strip}${days.length<3?`<div class="sub" style="margin-top:6px">Refresh to load the full 7-day forecast.</div>`:''}</div>`;
+}
+async function sharePlan(){
+  const wx=S.cache.wx;if(!wx)return;const days=planDays(wx),d=days[planDay]||days[0],b=d&&d.best;if(!b)return;
+  const wa=waterAtTime(b.t),sp=S.settings.spot,day=new Date(b.t).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+  const text=T('Ice bath on {0}, {1}–{2}? Feels like {3}°C, wind {4} km/h, {5}% rain, water {6}.',day,hh(b.t),hh(b.end),dg(b.feels),Math.round(b.wind),b.pop,wa?(wa.est?'~':'')+wa.v.toFixed(1)+'°C':'?')+(sp&&sp.city?' · '+sp.city:'');
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('Plan copied – paste it into a message')}catch{toast(text,6000)}
 }
 function forecastTxt(s){const now=Date.now();const pick=h=>{const t=now+h*36e5;return s.reduce((a,p)=>Math.abs(p.t-t)<Math.abs(a.t-t)?p:a)};return [6,24,48].map(h=>`+${h}h ${pick(h).v.toFixed(1)}°`).join(' · ')}
 function hoursHtml(wx){const now=Date.now(),b=bestHour();return `<div class="hours" style="margin-top:10px">${wx.hours.filter(h=>h.t>now-36e5).slice(0,12).map(h=>`<div class="hr ${b&&b.t===h.t?'best':''}">${pad(new Date(h.t).getHours())}h<b>${h.feels.toFixed(0)}°</b>${wxIcon(h.code)}<br><span class="sub">${h.pop??0}%</span></div>`).join('')}</div>`}
@@ -496,6 +582,7 @@ function hoursHtml(wx){const now=Date.now(),b=bestHour();return `<div class="hou
 function advHtml(){
   const sp=S.settings.spot,c=S.cache,wx=c.wx,sec=(t,b)=>`<div class="card"><h2>${t}</h2>${b}</div>`;
   if(!sp)return `<div class="warn">Set your swimming spot first (Settings › Swimming spot).</div>`;
+  const h48=wx?wx.hours.filter(x=>x.t<Date.now()+48*36e5):[];
   const w=waterNow(),m=sp.lake?'':'<div class="sub">No lake data for this spot – only weather and station information is available.</div>';
   let out=`<div class="row sp"><div class="sub">${ic('map-pin')} ${esc(sp.city)}${sp.lake?' · '+esc(sp.lake.name):''}</div><button data-a="refresh" ${loading?'disabled':''}>${loading?'…':ic('refresh')}</button></div>${m}`;
   out+=sec('Water temperature · next 48 h',c.alp&&c.alp.series.length>1?lineChart([{name:'Lake surface (model)',color:'var(--acc2)',pts:c.alp.series}],{label:'Water temperature forecast'})+`<div class="sub">Simulation of the lake surface at the model point near your spot. Updated ${c.alp.t?ago(c.alp.t):''}.</div>`:'<div class="sub">No lake model data.</div>');
@@ -503,8 +590,8 @@ function advHtml(){
   out+=sec('Whole lake',`<div id="adv_lake" class="sub">Loading…</div>`);
   out+=sec('Temperature by depth',`<div id="adv_depth" class="sub">Loading…</div>`);
   if(wx){
-    out+=sec('Air · next 48 h',lineChart([{name:'Air',color:'var(--over)',pts:wx.hours.map(x=>({t:x.t,v:x.air}))},{name:'Feels like',color:'var(--acc2)',pts:wx.hours.map(x=>({t:x.t,v:x.feels}))}],{label:'Air temperature forecast'}));
-    out+=sec('Wind · next 48 h (km/h)',lineChart([{name:'Wind',color:'var(--acc2)',pts:wx.hours.map(x=>({t:x.t,v:x.wind}))}].concat(wx.hours.some(x=>x.gust!=null)?[{name:'Gusts',color:'var(--red)',pts:wx.hours.map(x=>({t:x.t,v:x.gust}))}]:[]),{label:'Wind forecast'}));
+    out+=sec('Air · next 48 h',lineChart([{name:'Air',color:'var(--over)',pts:h48.map(x=>({t:x.t,v:x.air}))},{name:'Feels like',color:'var(--acc2)',pts:h48.map(x=>({t:x.t,v:x.feels}))}],{label:'Air temperature forecast'}));
+    out+=sec('Wind · next 48 h (km/h)',lineChart([{name:'Wind',color:'var(--acc2)',pts:h48.map(x=>({t:x.t,v:x.wind}))}].concat(h48.some(x=>x.gust!=null)?[{name:'Gusts',color:'var(--red)',pts:h48.map(x=>({t:x.t,v:x.gust}))}]:[]),{label:'Wind forecast'}));
     const d=wx.daily||[];if(d.length)out+=sec('Sun & rain',`<table><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>UV</th><th>Rain</th></tr>${d.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString(loc(),{weekday:'short',day:'numeric'})}</td><td>${x.sunrise.slice(11,16)}</td><td>${x.sunset.slice(11,16)}</td><td>${x.uv!=null?Math.round(x.uv):'–'}</td><td>${x.pop!=null?x.pop+'%':'–'}</td></tr>`).join('')}</table>`);
   }
   return out+`<div class="sub" style="text-align:center">Lake data: Alplakes (EPFL, Eawag), simulated · Stations: BAFU · Weather: Open-Meteo</div>`;
@@ -729,7 +816,7 @@ function settingsHtml(){
   if(sub==='dips')return `<div class="card"><label style="margin-top:0">Walk-to-water countdown (seconds)</label><input id="s_prep" type="number" value="${s.prepSec}">
    <label>Time to stay in the water</label><div class="seg"><button class="${s.targetMode==='auto'?'on':''}" data-a="tmode" data-v="auto">Auto (from water temp)</button><button class="${s.targetMode==='fixed'?'on':''}" data-a="tmode" data-v="fixed">Fixed</button></div>
    ${s.targetMode==='fixed'?`<label>Fixed target (mm:ss)</label><input id="s_target" value="${fmt(s.targetSec)}">`:''}
-   <label class="row"><input type="checkbox" id="s_voice" ${s.voice?'checked':''}> Spoken cues</label><label class="row"><input type="checkbox" id="s_beep" ${s.beep?'checked':''}> Beeps</label>
+   <label class="row"><input type="checkbox" id="s_voice" ${s.voice?'checked':''}> Spoken cues</label><label class="row"><input type="checkbox" id="s_beep" ${s.beep?'checked':''}> Beeps</label><label class="row"><input type="checkbox" id="s_saymin" ${s.sayMin?'checked':''}> Say the time every minute and at each stop</label>
    <label>Stop keyword(s), comma separated</label><input id="s_kw" value="${esc(s.keywords)}">
    <label>Voice language</label><select id="s_lang">${VOICE_OPTS.map(([v,l])=>`<option value="${v}" ${s.lang===v?'selected':''}>${l}</option>`).join('')}</select>
    <button style="margin-top:12px" data-a="testvoice">${ic('microphone')} Test keyword</button><div class="sub" id="vtest" style="margin-top:6px"></div></div>`;
@@ -771,7 +858,7 @@ async function savePage(){
   save();dirty=false;toast('Saved');go('settings');refreshDataIfSpot();
 }
 function refreshDataIfSpot(){if(S.settings.spot&&!S.cache.fetched)refreshData()}
-function readDips(){const s=S.settings,g=id=>$(id);if(!g('#s_prep'))return;s.prepSec=Math.max(5,+g('#s_prep').value||60);s.voice=g('#s_voice').checked;s.beep=g('#s_beep').checked;s.keywords=g('#s_kw').value||'stop';s.lang=g('#s_lang').value;const t=g('#s_target');if(t)s.targetSec=parseMS(t.value)||180}
+function readDips(){const s=S.settings,g=id=>$(id);if(!g('#s_prep'))return;s.prepSec=Math.max(5,+g('#s_prep').value||60);s.voice=g('#s_voice').checked;s.beep=g('#s_beep').checked;s.sayMin=g('#s_saymin').checked;s.keywords=g('#s_kw').value||'stop';s.lang=g('#s_lang').value;const t=g('#s_target');if(t)s.targetSec=parseMS(t.value)||180}
 
 /* ====== connection test ====== */
 async function diagFetch(label,url){
@@ -867,6 +954,8 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 /* ====== audio / voice ====== */
 let ac;
 function beep(f=880,d=.15){if(!S.settings.beep)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.6,ac.currentTime+.01);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d+.02)}catch{}}
+const spk=sec=>{sec=Math.round(sec);const m=Math.floor(sec/60),x=sec%60;const ms=m===1?'1 minute':m+' minutes';return m===0?x+' seconds':x===0?ms:(m===1?'1 minute '+x+' seconds':m+' minutes '+x+' seconds')};
+function sayT(t){if(S.settings.sayMin!==false)say(t)}
 function say(t){if(!S.settings.voice||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(tr(t));u.lang=S.settings.lang;speechSynthesis.speak(u)}catch{}}
 let recog=null,listening=false,onHeard=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -941,9 +1030,9 @@ function wrapHtml(){
   <div class="card"><label style="margin-top:0">${R.people.length>1?'Longest time in the water (mm:ss)':'Time in the water (mm:ss)'}</label><input id="w_dur" value="${fmt(R.durationSec)}">
    <label>Water temperature (°C)</label><input id="w_water" inputmode="decimal" value="${R.water??''}">
    <label>Air temperature (°C)</label><input id="w_air" inputmode="decimal" value="${R.air!=null?R.air.toFixed(1):''}"></div>
-  <div class="card"><h2>Per person</h2>${R.people.length>1?'<div class="sub">Times are listed in the order of the stops. Move the names up or down to match.</div>':''}${R.people.map((n,i)=>`<div class="pcard"><div class="row sp"><b>${esc(n)}</b>${R.people.length>1?`<span class="row" style="gap:6px"><button data-a="move" data-v="${i}|-1" aria-label="Move up" ${i?'':'disabled'}>▲</button><button data-a="move" data-v="${i}|1" aria-label="Move down" ${i<R.people.length-1?'':'disabled'}>▼</button></span>`:''}</div>
+  <div class="card"><h2>Per person</h2>${R.people.length>1?'<div class="sub">Each slot is one STOP, in the order people got out. Move the names up or down so each person sits next to their time.</div>':''}${R.people.map((n,i)=>`<div class="pcard"><div class="row sp"><b>${esc(n)}</b>${R.people.length>1?`<span class="row" style="gap:6px"><button data-a="move" data-v="${i}|-1" aria-label="Move up" ${i?'':'disabled'}>▲</button><button data-a="move" data-v="${i}|1" aria-label="Move down" ${i<R.people.length-1?'':'disabled'}>▼</button></span>`:''}</div>
    <div class="seg" style="margin:6px 0"><button data-a="sty" data-v="${i}|standing" class="${R.styles[i]==='standing'?'on':''}">Standing</button><button data-a="sty" data-v="${i}|swimming" class="${R.styles[i]==='swimming'?'on':''}">Swimming</button></div>
-   <input class="w_own" data-i="${i}" placeholder="Own time if different (mm:ss)" aria-label="Own time if different (mm:ss)" value="${esc(R.own&&R.own[i]||'')}"></div>`).join('')}</div>
+   ${R.people.length>1&&R.outs&&R.outs[i]!=null?`<div class="sub" style="margin-bottom:4px">${i===R.people.length-1?T('Last out · {0}',fmt(R.outs[i])):T('Out no. {0} · {1}',i+1,fmt(R.outs[i]))}</div>`:''}<input class="w_own" data-i="${i}" placeholder="${R.people.length>1&&i===R.people.length-1?T('{0} (longest time above)',fmt(R.durationSec)):'Own time if different (mm:ss)'}" aria-label="Own time if different (mm:ss)" value="${esc(R.own&&R.own[i]||'')}"></div>`).join('')}</div>
   <div class="card"><label style="margin-top:0">How did it feel?</label><div class="feel">${[1,2,3,4,5].map(n=>`<button class="${R.feeling===n?'pri':''}" data-a="feel" data-v="${n}">${['🥶','😬','🙂','😄','🤩'][n-1]}</button>`).join('')}</div>
    <label>Notes</label><textarea id="w_notes" rows="2" placeholder="Sunny, calm, 5 swans…">${esc(R.notes||'')}</textarea>
    <label>Photo of the lake</label><div class="row"><label class="btn" style="margin:0;color:var(--ink)">${ic('camera')} Take / choose photo<input id="w_photo" type="file" accept="image/*" capture="environment" hidden></label><span class="sub">${R.photo?'photo added ✓':''}</span></div>
@@ -955,7 +1044,7 @@ function startPrep(){
   stopTick();tick=setInterval(doTick,200);doTick();
 }
 function startDip(){
-  R.phase='dip';R.dipStart=Date.now();R.targetHit=false;R.outs=[];persistR();showRec();cueMark=null;beep(1200,.5);say('Go');
+  R.phase='dip';R.dipStart=Date.now();R.targetHit=false;R.outs=[];R.saidMin=0;persistR();showRec();cueMark=null;beep(1200,.5);say('Go');
   const st=$('#lst');setTimeout(()=>{if(R&&R.phase==='dip')listenDip(st)},1500);
   stopTick();tick=setInterval(doTick,200);doTick();
 }
@@ -968,7 +1057,7 @@ let lastOut=0;
 function stopOne(){
   if(!R||R.phase!=='dip'||Date.now()-lastOut<800)return;lastOut=Date.now();  // ignores double taps
   if(R.outs.length+1>=R.people.length){stopDip();return}
-  R.outs.push(elapsed());persistR();drawOuts();beep(600,.25);
+  R.outs.push(elapsed());persistR();drawOuts();beep(600,.25);sayT('Number '+R.outs.length+' out, '+spk(R.outs[R.outs.length-1]));
   if(listening){stopListen();setTimeout(()=>{if(R&&R.phase==='dip'&&!listening)listenDip($('#lst'))},1500)}  // fresh session so one “stop” counts once
 }
 function undoOut(){if(!R||R.phase!=='dip')return;R.outs.pop();persistR();drawOuts()}
@@ -984,6 +1073,7 @@ function doTick(){
     const ph=$('#ph');if(ph)ph.textContent=over?'Overtime – stay as long as you want':'In the water';
     const tot=$('#tot');if(tot)tot.textContent='Total '+fmt(el);
     if(over&&!R.targetHit){R.targetHit=true;beep(1000,.6);say('Target reached')}
+    const mm=Math.floor(el/60);if(mm>=1&&mm!==R.saidMin){R.saidMin=mm;if(!(over&&el-R.targetSec<5))sayT(spk(mm*60))}
     const left=Math.ceil(R.targetSec-el);if(!over&&cueMark!==left){cueMark=left;if(left===10||left===5)beep(800,.1)}
   }
 }
@@ -991,7 +1081,7 @@ function stopDip(){
   if(!R||R.phase!=='dip')return;
   R.dipEnd=Date.now();const end=elapsed();R.outs=R.people.map((n,i)=>R.outs&&R.outs[i]!=null?R.outs[i]:end);R.durationSec=R.outs[R.outs.length-1];R.phase='wrap';R.styles=R.people.map(n=>S.settings.lastStyle[n]||'standing');
   R.own={};R.outs.forEach((s,i)=>{if(s!==R.durationSec)R.own[i]=fmt(s)});
-  stopTick();stopListen();unlock();beep(600,.4);persistR();showRec();
+  stopTick();stopListen();unlock();beep(600,.4);sayT((R.people.length>1?'Last out, ':'')+spk(R.durationSec)+'. Well done');persistR();showRec();
 }
 function keepWrap(){if(!$('#w_dur'))return;const p=parseMS($('#w_dur').value);if(p)R.durationSec=p;R.water=num($('#w_water').value);R.air=num($('#w_air').value);R.notes=$('#w_notes').value;R.own=R.own||{};document.querySelectorAll('.w_own').forEach(i=>R.own[i.dataset.i]=i.value)}
 async function saveRec(){
@@ -1017,6 +1107,8 @@ document.addEventListener('click',async ev=>{
     case'gospot':go('settings','spot');break;
     case'savepage':savePage();break;
     case'refresh':refreshData();break;
+    case'planday':planDay=+v;render();break;
+    case'planshare':sharePlan();break;
     case'manual':{const x=num($('#man').value);if(x==null){toast('Enter a number');break}S.manual={v:x,t:Date.now()};save();render();break}
     case'manualClear':S.manual=null;save();render();break;
     case'updatepop':updatePop();break;
