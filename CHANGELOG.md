@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.3 (2026-12-05)
+- Deleting a dip now also removes it from the shared sheet: the rows move to a new Archived tab (with the date and who deleted it), and the dip disappears from the other phones at their next sync.
+- This needs the new sheet script: copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same. The app tells you if the sheet still uses the old script.
+
 ## v2.3.2 (2026-12-05)
 - The dip timer is much bigger, so it is easy to read from the water.
 - The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.

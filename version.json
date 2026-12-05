@@ -1,13 +1,8 @@
 {
-  "version": "2.3.2",
+  "version": "2.3.3",
   "date": "2026-12-05",
   "notes": [
-    "The dip timer is much bigger, so it is easy to read from the water.",
-    "The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.",
-    "Settings › Dip defaults › Dip timer shows: choose Time in the water (counts up) or Countdown to target. Both turn green at the target.",
-    "Tap the time itself to stop (same as the STOP button, which is now below it).",
-    "Shared sheet: the app now syncs by itself when it opens, when it comes back to the screen and within a few minutes after a dip. Dips saved without signal are uploaded later.",
-    "Home screen shows the sync status (Synced 2 min ago, or dips waiting). Tap it to sync now.",
-    "Settings › Shared Sheet › Connect another phone: a QR code and a share link connect the other phone to the same sheet, no copying of the web app URL."
+    "Deleting a dip now also removes it from the shared sheet: the rows move to a new Archived tab (with the date and who deleted it), and the dip disappears from the other phones at their next sync.",
+    "This needs the new sheet script: copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same. The app tells you if the sheet still uses the old script."
   ]
 }

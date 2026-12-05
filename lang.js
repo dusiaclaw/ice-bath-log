@@ -608,7 +608,11 @@ window.I18N={
 "60 minutes in the water this season": "60 Minuten im Wasser diese Saison",
 "Water below 5°C": "Wasser unter 5°C",
 "Water below 3°C": "Wasser unter 3°C",
-"10 minutes in one dip": "10 Minuten in einem Bad"
+"10 minutes in one dip": "10 Minuten in einem Bad",
+"Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Dieses Eisbad löschen? Es wird bei der nächsten Synchronisierung auch in den Tab „Archived“ der gemeinsamen Tabelle verschoben.",
+"Delete this dip from this phone?": "Dieses Eisbad von diesem Handy löschen?",
+"Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Deine Tabelle nutzt ein älteres Skript, daher bleiben gelöschte Eisbäder in der Tabelle. Kopiere das neue Skript unten in Apps Script und wähle dann Bereitstellen › Bereitstellungen verwalten › Bearbeiten › Version: Neue Version › Bereitstellen. Die URL bleibt gleich.",
+"Update the sheet script to remove deleted dips – see Settings": "Aktualisiere das Tabellen-Skript, um gelöschte Eisbäder zu entfernen – siehe Einstellungen"
 },
 "fr": {
 "Home": "Accueil",
@@ -1218,7 +1222,11 @@ window.I18N={
 "60 minutes in the water this season": "60 minutes dans l’eau cette saison",
 "Water below 5°C": "Eau sous 5°C",
 "Water below 3°C": "Eau sous 3°C",
-"10 minutes in one dip": "10 minutes en un bain"
+"10 minutes in one dip": "10 minutes en un bain",
+"Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Supprimer ce bain ? Il sera aussi déplacé dans l’onglet « Archived » du tableau partagé à la prochaine synchronisation.",
+"Delete this dip from this phone?": "Supprimer ce bain de ce téléphone ?",
+"Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Ton tableau utilise un ancien script, les bains supprimés y restent donc. Copie le nouveau script ci-dessous dans Apps Script, puis choisis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même.",
+"Update the sheet script to remove deleted dips – see Settings": "Mets à jour le script du tableau pour retirer les bains supprimés – voir Paramètres"
 },
 "it": {
 "Home": "Home",
@@ -1828,6 +1836,10 @@ window.I18N={
 "60 minutes in the water this season": "60 minuti in acqua questa stagione",
 "Water below 5°C": "Acqua sotto 5°C",
 "Water below 3°C": "Acqua sotto 3°C",
-"10 minutes in one dip": "10 minuti in un bagno"
+"10 minutes in one dip": "10 minuti in un bagno",
+"Delete this dip? It is also moved to the Archived tab of the shared sheet at the next sync.": "Eliminare questo bagno? Verrà spostato anche nella scheda «Archived» del foglio condiviso alla prossima sincronizzazione.",
+"Delete this dip from this phone?": "Eliminare questo bagno da questo telefono?",
+"Your sheet uses an older script, so deleted dips stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.": "Il tuo foglio usa uno script vecchio, quindi i bagni eliminati restano nel foglio. Copia il nuovo script qui sotto in Apps Script, poi scegli Esegui il deployment › Gestisci deployment › Modifica › Versione: Nuova versione › Esegui il deployment. L’URL resta lo stesso.",
+"Update the sheet script to remove deleted dips – see Settings": "Aggiorna lo script del foglio per rimuovere i bagni eliminati – vedi Impostazioni"
 }
 };
