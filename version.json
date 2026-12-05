@@ -1,11 +1,9 @@
 {
-  "version": "2.3.1",
+  "version": "2.3.2",
   "date": "2026-12-05",
   "notes": [
-    "New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.",
-    "The 48-hour charts in Advanced conditions still show 48 hours.",
-    "New: spoken time – the phone says each full minute in the water and each person's stop time (\"Number 1 out, 4 minutes\"). Switch off in Settings › Dip defaults.",
-    "New: Statistics › Streaks & challenges – weekly streak, best streak, coldest and longest dip, and season badges (1 Nov – 31 Mar).",
-    "Group dip wrap-up: each person slot now shows its stop time (Out no. 1 · 04:00, Last out · 10:00), so it is clear where to move each name."
+    "The dip timer is much bigger, so it is easy to read from the water.",
+    "The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.",
+    "Tap the time itself to stop (same as the STOP button, which is now below it)."
   ]
 }

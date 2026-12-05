@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.2 (2026-12-05)
+- The dip timer is much bigger, so it is easy to read from the water.
+- The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.
+- Tap the time itself to stop (same as the STOP button, which is now below it).
+
 ## v2.3.1 (2026-12-05)
 - New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.
 - The 48-hour charts in Advanced conditions still show 48 hours.

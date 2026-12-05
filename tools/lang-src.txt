@@ -145,6 +145,9 @@ Overtime – stay as long as you want ||| Überzeit – bleib, so lange du wills
 Target reached ||| Ziel erreicht ||| Objectif atteint ||| Obiettivo raggiunto
 Total {0} ||| Total {0} ||| Total {0} ||| Totale {0}
 Total ||| Total ||| Total ||| Totale
+Target {0} ||| Ziel {0} ||| Objectif {0} ||| Obiettivo {0}
+Target {0} ✓ · +{1} ||| Ziel {0} ✓ · +{1} ||| Objectif {0} ✓ · +{1} ||| Obiettivo {0} ✓ · +{1}
+Tap the time to stop ||| Tippe auf die Zeit zum Stoppen ||| Touche le temps pour arrêter ||| Tocca il tempo per fermare
 STOP ||| STOPP ||| STOP ||| STOP
 Nice one! 🎉 ||| Super! 🎉 ||| Bravo ! 🎉 ||| Bravo! 🎉
 Time in the water (mm:ss) ||| Zeit im Wasser (mm:ss) ||| Temps dans l’eau (mm:ss) ||| Tempo in acqua (mm:ss)
