@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.4.1 (2026-12-05)
+- New: master phone (Settings › Club). Make one phone the master with a club PIN: club name, logo, swimming spot, members and dip defaults on all phones follow it. Other phones send their changes as suggestions, and the master accepts or rejects them. Another phone can take over with the PIN.
+- Club changes are now ordered by the sheet’s clock, so a phone with a wrong clock no longer loses its changes.
+- Dip defaults (countdown, target time, stop words, voice language) are now shared through the sheet too.
+- Needs the new sheet script (version 4): Settings › Shared Sheet shows how to update it. The URL stays the same.
+
 ## v2.4 (2026-12-05)
 - Club details are now shared through the shared sheet: club name, club logo, swimming spot and the member list are kept in a new Club tab, so every connected phone shows the same. If two phones change the same detail, the latest change wins.
 - The first phone that syncs after the update fills the Club tab; the other phones take the club details from there and add any members the sheet does not have yet.

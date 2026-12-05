@@ -109,8 +109,8 @@ pre{background:var(--field);border-radius:10px;padding:10px;font-size:11px;overf
 <script>
 'use strict';
 const APP_NAME='Ice Bath Log';
-const APP_VERSION='2.4';
-/*CHANGELOG*/const CHANGELOG=[{"v":"2.4","date":"2026-12-05","notes":["Club details are now shared through the shared sheet: club name, club logo, swimming spot and the member list are kept in a new Club tab, so every connected phone shows the same. If two phones change the same detail, the latest change wins.","The first phone that syncs after the update fills the Club tab; the other phones take the club details from there and add any members the sheet does not have yet.","This needs the new sheet script (version 3): copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same."]},{"v":"2.3.3","date":"2026-12-05","notes":["Deleting a dip now also removes it from the shared sheet: the rows move to a new Archived tab (with the date and who deleted it), and the dip disappears from the other phones at their next sync.","This needs the new sheet script: copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same. The app tells you if the sheet still uses the old script."]},{"v":"2.3.2","date":"2026-12-05","notes":["The dip timer is much bigger, so it is easy to read from the water.","The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.","Settings › Dip defaults › Dip timer shows: choose Time in the water (counts up) or Countdown to target. Both turn green at the target.","Tap the time itself to stop (same as the STOP button, which is now below it).","Shared sheet: the app now syncs by itself when it opens, when it comes back to the screen and within a few minutes after a dip. Dips saved without signal are uploaded later.","Home screen shows the sync status (Synced 2 min ago, or dips waiting). Tap it to sync now.","Settings › Shared Sheet › Connect another phone: a QR code and a share link connect the other phone to the same sheet, no copying of the web app URL."]},{"v":"2.3.1","date":"2026-12-05","notes":["New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.","The 48-hour charts in Advanced conditions still show 48 hours.","New: spoken time – the phone says each full minute in the water and each person's stop time (\"Number 1 out, 4 minutes\"). Switch off in Settings › Dip defaults.","New: Statistics › Streaks & challenges – weekly streak, best streak, coldest and longest dip, and season badges (1 Nov – 31 Mar).","Group dip wrap-up: each person slot now shows its stop time (Out no. 1 · 04:00, Last out · 10:00), so it is clear where to move each name."]},{"v":"2.3","date":"2026-11-29","notes":["New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved.","At the end, move the names up or down to match the times.","The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name."]},{"v":"2.2","date":"2026-11-08","notes":["New: app language in Settings › Language – Automatic (follows your phone), English, Deutsch, Français or Italiano. The app offers to switch the voice language and stop words with it.","New: Help & FAQ at the bottom of Settings – microphone problems, stop word, water temperature, new phone, install and more, with shortcuts to the right page.","The first-time setup also follows your phone’s language."]},{"v":"2.1","date":"2026-11-08","notes":["Settings › Backup: new full backup (dips, members, settings, club logo and all photos in one file) and Restore backup, to move the app to a new phone.","First-time setup now offers Restore backup, so a new phone can skip the questions.","Fixed: results in Settings › Permissions & tests (Allow and Test) now stay on screen instead of disappearing."]},{"v":"2.0","date":"2026-11-08","notes":["Settings › Water temperature source: choose Automatic, lake model, measuring station, average of both, or typed by hand, with the current readings side by side.","Advanced conditions (button on Conditions): 48-hour water, air and wind curves, readings of all sources, whole-lake coldest/average/warmest, temperature by depth, sunrise, sunset, UV and rain.","Settings › Permissions & tests: allow and test microphone, voice recognition, sound, screen-on and camera. Offered once after first-time setup.","Measuring stations are now read through the data feed (the direct call was blocked by browsers).","Fixed: the dip wrap-up screen no longer jumps back to the top when you tap a feeling or Standing/Swimming.","Fixed: voice keyword now asks for microphone access first, so Chrome shows the permission prompt."]},{"v":"1.9","date":"2026-11-08","notes":["Water temperature now works for every lake of the Alplakes service, not only Lake Zurich: the hourly data job publishes all lakes and the app picks the ones near your swimming spot. Lakes outside the service can still be used with hand-entered temperatures."]},{"v":"1.8","date":"2026-11-08","notes":["Fixed: on the dip wrap-up screen the feeling icons no longer push the page out of the window."]},{"v":"1.7","date":"2026-11-08","notes":["Privacy: Test connection no longer contains a built-in example location; without a saved spot it tests the middle of Lake Zurich."]},{"v":"1.6","date":"2026-11-08","notes":["Water temperature fixed: phones may not read the lake service directly, so an hourly job in the GitHub repo now publishes the lake temperatures and the app reads them from there. Spots saved as \"lake not listed\" are linked to their lake again."]},{"v":"1.5","date":"2026-11-08","notes":["New app icon (lake at dawn). It is also shown in the top bar and in About when no club logo is set."]},{"v":"1.4","date":"2026-11-08","notes":["Settings › Test connection: calls every data source from your phone and shows the exact answer or error.","Settings › Install app on this phone."]},{"v":"1.3","date":"2026-11-08","notes":["Water temperature: the lake model is now linked reliably (the app uses the nearest model point and tells you how far it is); a spot saved without a lake is repaired automatically; measuring stations without temperature data are no longer used."]},{"v":"1.2","date":"2026-11-08","notes":["Swimming spot: a map with a draggable pin (or tap the map) to place your exact spot; weather and lake data follow the pin."]},{"v":"1.1","date":"2026-11-08","notes":["Top bar shows the app name with its version; burger menu stays at the top right."]},{"v":"1.0","date":"2026-11-08","notes":["First release: water and air temperature for your own swimming spot, daily dip suggestions, timed dips with a walk-to-water countdown and voice stop, standing or swimming per person, photos, statistics, optional shared Google Sheet.","First-time setup for club name, logo, city and lake, and members.","Themes, light/dark mode, icon style, backups, license and changelog in Settings. Update pop-up when a new version is available."]}];/*END*/
+const APP_VERSION='2.4.1';
+/*CHANGELOG*/const CHANGELOG=[{"v":"2.4.1","date":"2026-12-05","notes":["New: master phone (Settings › Club). Make one phone the master with a club PIN: club name, logo, swimming spot, members and dip defaults on all phones follow it. Other phones send their changes as suggestions, and the master accepts or rejects them. Another phone can take over with the PIN.","Club changes are now ordered by the sheet’s clock, so a phone with a wrong clock no longer loses its changes.","Dip defaults (countdown, target time, stop words, voice language) are now shared through the sheet too.","Needs the new sheet script (version 4): Settings › Shared Sheet shows how to update it. The URL stays the same."]},{"v":"2.4","date":"2026-12-05","notes":["Club details are now shared through the shared sheet: club name, club logo, swimming spot and the member list are kept in a new Club tab, so every connected phone shows the same. If two phones change the same detail, the latest change wins.","The first phone that syncs after the update fills the Club tab; the other phones take the club details from there and add any members the sheet does not have yet.","This needs the new sheet script (version 3): copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same."]},{"v":"2.3.3","date":"2026-12-05","notes":["Deleting a dip now also removes it from the shared sheet: the rows move to a new Archived tab (with the date and who deleted it), and the dip disappears from the other phones at their next sync.","This needs the new sheet script: copy it from Settings › Shared Sheet into Apps Script and deploy a new version (Manage deployments › Edit › New version). The URL stays the same. The app tells you if the sheet still uses the old script."]},{"v":"2.3.2","date":"2026-12-05","notes":["The dip timer is much bigger, so it is easy to read from the water.","The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.","Settings › Dip defaults › Dip timer shows: choose Time in the water (counts up) or Countdown to target. Both turn green at the target.","Tap the time itself to stop (same as the STOP button, which is now below it).","Shared sheet: the app now syncs by itself when it opens, when it comes back to the screen and within a few minutes after a dip. Dips saved without signal are uploaded later.","Home screen shows the sync status (Synced 2 min ago, or dips waiting). Tap it to sync now.","Settings › Shared Sheet › Connect another phone: a QR code and a share link connect the other phone to the same sheet, no copying of the web app URL."]},{"v":"2.3.1","date":"2026-12-05","notes":["New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.","The 48-hour charts in Advanced conditions still show 48 hours.","New: spoken time – the phone says each full minute in the water and each person's stop time (\"Number 1 out, 4 minutes\"). Switch off in Settings › Dip defaults.","New: Statistics › Streaks & challenges – weekly streak, best streak, coldest and longest dip, and season badges (1 Nov – 31 Mar).","Group dip wrap-up: each person slot now shows its stop time (Out no. 1 · 04:00, Last out · 10:00), so it is clear where to move each name."]},{"v":"2.3","date":"2026-11-29","notes":["New: in a group dip the timer keeps running after the first stop. Press STOP (or say the stop word) once for each person; each time is saved.","At the end, move the names up or down to match the times.","The club logo is now shown at the top of the home screen, above the water temperature. The app icon stays next to the app name."]},{"v":"2.2","date":"2026-11-08","notes":["New: app language in Settings › Language – Automatic (follows your phone), English, Deutsch, Français or Italiano. The app offers to switch the voice language and stop words with it.","New: Help & FAQ at the bottom of Settings – microphone problems, stop word, water temperature, new phone, install and more, with shortcuts to the right page.","The first-time setup also follows your phone’s language."]},{"v":"2.1","date":"2026-11-08","notes":["Settings › Backup: new full backup (dips, members, settings, club logo and all photos in one file) and Restore backup, to move the app to a new phone.","First-time setup now offers Restore backup, so a new phone can skip the questions.","Fixed: results in Settings › Permissions & tests (Allow and Test) now stay on screen instead of disappearing."]},{"v":"2.0","date":"2026-11-08","notes":["Settings › Water temperature source: choose Automatic, lake model, measuring station, average of both, or typed by hand, with the current readings side by side.","Advanced conditions (button on Conditions): 48-hour water, air and wind curves, readings of all sources, whole-lake coldest/average/warmest, temperature by depth, sunrise, sunset, UV and rain.","Settings › Permissions & tests: allow and test microphone, voice recognition, sound, screen-on and camera. Offered once after first-time setup.","Measuring stations are now read through the data feed (the direct call was blocked by browsers).","Fixed: the dip wrap-up screen no longer jumps back to the top when you tap a feeling or Standing/Swimming.","Fixed: voice keyword now asks for microphone access first, so Chrome shows the permission prompt."]},{"v":"1.9","date":"2026-11-08","notes":["Water temperature now works for every lake of the Alplakes service, not only Lake Zurich: the hourly data job publishes all lakes and the app picks the ones near your swimming spot. Lakes outside the service can still be used with hand-entered temperatures."]},{"v":"1.8","date":"2026-11-08","notes":["Fixed: on the dip wrap-up screen the feeling icons no longer push the page out of the window."]},{"v":"1.7","date":"2026-11-08","notes":["Privacy: Test connection no longer contains a built-in example location; without a saved spot it tests the middle of Lake Zurich."]},{"v":"1.6","date":"2026-11-08","notes":["Water temperature fixed: phones may not read the lake service directly, so an hourly job in the GitHub repo now publishes the lake temperatures and the app reads them from there. Spots saved as \"lake not listed\" are linked to their lake again."]},{"v":"1.5","date":"2026-11-08","notes":["New app icon (lake at dawn). It is also shown in the top bar and in About when no club logo is set."]},{"v":"1.4","date":"2026-11-08","notes":["Settings › Test connection: calls every data source from your phone and shows the exact answer or error.","Settings › Install app on this phone."]},{"v":"1.3","date":"2026-11-08","notes":["Water temperature: the lake model is now linked reliably (the app uses the nearest model point and tells you how far it is); a spot saved without a lake is repaired automatically; measuring stations without temperature data are no longer used."]},{"v":"1.2","date":"2026-11-08","notes":["Swimming spot: a map with a draggable pin (or tap the map) to place your exact spot; weather and lake data follow the pin."]},{"v":"1.1","date":"2026-11-08","notes":["Top bar shows the app name with its version; burger menu stays at the top right."]},{"v":"1.0","date":"2026-11-08","notes":["First release: water and air temperature for your own swimming spot, daily dip suggestions, timed dips with a walk-to-water countdown and voice stop, standing or swimming per person, photos, statistics, optional shared Google Sheet.","First-time setup for club name, logo, city and lake, and members.","Themes, light/dark mode, icon style, backups, license and changelog in Settings. Update pop-up when a new version is available."]}];/*END*/
 const ICONS=/*ICONS*/{"home": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />", "snowflake": "<path d=\"M10 4l2 1l2 -1\" /> <path d=\"M12 2v6.5l3 1.72\" /> <path d=\"M17.928 6.268l.134 2.232l1.866 1.232\" /> <path d=\"M20.66 7l-5.629 3.25l.01 3.458\" /> <path d=\"M19.928 14.268l-1.866 1.232l-.134 2.232\" /> <path d=\"M20.66 17l-5.629 -3.25l-2.99 1.738\" /> <path d=\"M14 20l-2 -1l-2 1\" /> <path d=\"M12 22v-6.5l-3 -1.72\" /> <path d=\"M6.072 17.732l-.134 -2.232l-1.866 -1.232\" /> <path d=\"M3.34 17l5.629 -3.25l-.01 -3.458\" /> <path d=\"M4.072 9.732l1.866 -1.232l.134 -2.232\" /> <path d=\"M3.34 7l5.629 3.25l2.99 -1.738\" />", "chart-bar": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M4 20h14\" />", "history": "<path d=\"M12 8l0 4l2 2\" /> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "arrow-left": "<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />", "check": "<path d=\"M5 12l5 5l10 -10\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "cloud-upload": "<path d=\"M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1\" /> <path d=\"M9 15l3 -3l3 3\" /> <path d=\"M12 12l0 9\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "microphone": "<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />", "info-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "list-details": "<path d=\"M13 5h8\" /> <path d=\"M13 9h5\" /> <path d=\"M13 15h8\" /> <path d=\"M13 19h5\" /> <path d=\"M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "download": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />", "thermometer": "<path d=\"M19 5a2.828 2.828 0 0 1 0 4l-8 8h-4v-4l8 -8a2.828 2.828 0 0 1 4 0\" /> <path d=\"M16 7l-1.5 -1.5\" /> <path d=\"M13 10l-1.5 -1.5\" /> <path d=\"M10 13l-1.5 -1.5\" /> <path d=\"M7 17l-3 3\" />", "wind": "<path d=\"M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24\" /> <path d=\"M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24\" /> <path d=\"M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />", "scale": "<path d=\"M7 20l10 0\" /> <path d=\"M6 6l6 -1l6 1\" /> <path d=\"M12 3l0 17\" /> <path d=\"M9 12l-3 -6l-3 6a3 3 0 0 0 6 0\" /> <path d=\"M21 12l-3 -6l-3 6a3 3 0 0 0 6 0\" />", "world": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />", "share": "<path d=\"M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />", "help-circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 16v.01\" /> <path d=\"M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\" />"}/*ENDICONS*/;
 const EMO={share:'📤',home:'🏠',snowflake:'❄️','chart-bar':'📊',history:'🕘',settings:'⚙️','menu-2':'☰',x:'✕','arrow-left':'←',check:'✓',plus:'＋',trash:'🗑',refresh:'⟳',users:'👥',palette:'🎨','cloud-upload':'☁️',photo:'🖼️',camera:'📷',microphone:'🎙️','info-circle':'ℹ️','file-text':'📄','list-details':'📋','device-floppy':'💾',download:'⬇️',upload:'⬆️',thermometer:'🌡️',wind:'💨','map-pin':'📍',search:'🔍',user:'👤',flame:'🔥',scale:'⚖️',world:'🌍','help-circle':'❓'};
 
@@ -133,8 +133,8 @@ function ic(n,cls=''){if(S.settings.iconStyle==='emoji')return `<span class="ic 
 
 /* ====== state ====== */
 const LS='ice-bath-log-v1', ACTIVE='ice-bath-log-active';
-const DEF={club:{name:'',logo:''},spot:null,setupDone:false,lastSeen:'',theme:'ice',mode:'auto',waterSource:'auto',iconStyle:'icons',prepSec:60,targetMode:'auto',targetSec:180,timerShow:'up',keywords:'stop, out, done',lang:'en-US',voice:true,beep:true,sheetUrl:'',lastSync:0,sayMin:true,me:'',lastStyle:{}};
-let S=(()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');const st=Object.assign({},DEF,j.settings);st.club=Object.assign({},DEF.club,(j.settings||{}).club);return{members:j.members||[],dips:j.dips||[],deleted:j.deleted||[],clubSync:j.clubSync||{},club:j.club||[],cache:j.cache||{},manual:j.manual||null,settings:st}}catch{return{members:[],dips:[],deleted:[],clubSync:{},club:[],cache:{},manual:null,settings:{...DEF}}}})();
+const DEF={club:{name:'',logo:''},spot:null,setupDone:false,lastSeen:'',theme:'ice',mode:'auto',waterSource:'auto',iconStyle:'icons',prepSec:60,targetMode:'auto',targetSec:180,timerShow:'up',keywords:'stop, out, done',lang:'en-US',voice:true,beep:true,sheetUrl:'',lastSync:0,sayMin:true,devId:'',masterTok:'',scriptV:0,me:'',lastStyle:{}};
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');const st=Object.assign({},DEF,j.settings);st.club=Object.assign({},DEF.club,(j.settings||{}).club);return{members:j.members||[],dips:j.dips||[],deleted:j.deleted||[],clubSync:j.clubSync||{},outbox:j.outbox||[],master:j.master||null,sugg:j.sugg||[],club:j.club||[],cache:j.cache||{},manual:j.manual||null,settings:st}}catch{return{members:[],dips:[],deleted:[],clubSync:{},outbox:[],master:null,sugg:[],club:[],cache:{},manual:null,settings:{...DEF}}}})();
 const save=()=>{detectClub();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Storage full – export a backup!')}};
 /* ====== language ====== */
 window.I18N=window.I18N||{};
@@ -506,6 +506,7 @@ function render(){
 function homeHtml(){
   const w=waterNow(),wx=S.cache.wx,unfinished=localStorage.getItem(ACTIVE),sp=S.settings.spot;
   return `${unfinished?`<div class="warn">Unfinished dip found. <button data-a="resume">Resume</button> <button class="ghost" data-a="discardActive">Discard</button></div>`:''}
+  ${isMaster()&&(S.sugg||[]).some(x=>x.status==='pending')?`<div class="warn"><a href="#" data-a="sub" data-v="club" style="color:inherit">${T('{0} suggested club change(s) – tap to review',(S.sugg||[]).filter(x=>x.status==='pending').length)}</a></div>`:''}
   ${S.settings.club.logo?`<img class="clublogo" src="${S.settings.club.logo}" alt="Club logo">`:''}
   <div class="card" data-a="go" data-v="cond" style="cursor:pointer"><div class="row sp"><div><div class="sub">Water${sp?' · '+esc(sp.city):''}</div><div class="big">${w?w.v.toFixed(1):'–'}<small>°C</small></div><div class="sub">${w?esc(w.src)+' · '+ago(w.t):'tap to set up or enter a value'}</div></div>
    <div style="text-align:right"><div style="font-size:38px">${wx?wxIcon(wx.code):''}</div><div style="font-size:22px;font-weight:600">${wx?wx.air.toFixed(0)+'°C':''}</div><div class="sub">${wx?'feels '+wx.feels.toFixed(0)+'°':''}</div></div></div></div>
@@ -771,12 +772,17 @@ async function wizNext(){
 }
 
 /* ====== settings pages ====== */
-const APPS_SCRIPT=`// Ice Bath Log – shared sheet script, version 3 (deleted dips move to the Archived tab; club details in the Club tab)
-const SHEET='Dips',ARCH='Archived',CLUB='Club',CHEAD=['key','value','updatedAt','updatedBy'];
+const APPS_SCRIPT=`// Ice Bath Log – shared sheet script, version 4 (sheet clock for club changes; master phone with club PIN; suggestions)
+const SHEET='Dips',ARCH='Archived',CLUB='Club',SUGG='Suggestions',CHEAD=['key','value','updatedAt','updatedBy'];
+const SHEAD=['id','key','value','by','device','createdAt','status','decidedAt'];
 const HEAD=['key','dipId','timestamp','date','time','name','seconds','style','waterC','airC','feeling','notes','recordedBy'];
 function tab_(name,head){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(name);if(!s){s=ss.insertSheet(name);s.appendRow(head);s.setFrozenRows(1);}return s;}
 function sh_(){return tab_(SHEET,HEAD);}
 function out_(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
+function props_(){return PropertiesService.getScriptProperties();}
+function hash_(t){return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(t)));}
+function master_(){const m=props_().getProperty('master');return m?JSON.parse(m):null;}
+function isMaster_(b){const m=master_();return !!(m&&b.token&&hash_(b.token)===m.tok);}
 function archive_(ids,by){
   const want=new Set(ids.map(String));if(!want.size)return 0;
   const s=sh_();const last=s.getLastRow();if(last<2)return 0;
@@ -792,29 +798,64 @@ function club_(){
   const s=tab_(CLUB,CHEAD);const last=s.getLastRow();
   return last<2?[]:s.getRange(2,1,last-1,4).getValues().map(r=>({key:String(r[0]),value:String(r[1]),updatedAt:Number(r[2])||0,updatedBy:String(r[3])}));
 }
-function putClub_(items,by){
-  if(!items.length)return 0;const s=tab_(CLUB,CHEAD);const cur=club_();let n=0;
-  items.forEach(it=>{const i=cur.findIndex(c=>c.key===String(it.key));const row=[String(it.key),"'"+String(it.value),Number(it.updatedAt)||0,by||''];
-    if(i<0){s.appendRow(row);cur.push({key:row[0],updatedAt:row[2]});n++;}
-    else if(row[2]>cur[i].updatedAt){s.getRange(i+2,1,1,4).setValues([row]);cur[i].updatedAt=row[2];n++;}});
-  return n;
+function putClub_(items,by){   // the sheet's clock decides the order of changes, not the phones' clocks
+  const s=tab_(CLUB,CHEAD);const cur=club_();const stamps={};
+  items.forEach(it=>{const k=String(it.key);const i=cur.findIndex(c=>c.key===k);const ts=Math.max(Date.now(),i<0?0:cur[i].updatedAt+1);
+    const row=[k,"'"+String(it.value),ts,by||''];
+    if(i<0){s.appendRow(row);cur.push({key:k,updatedAt:ts});}else{s.getRange(i+2,1,1,4).setValues([row]);cur[i].updatedAt=ts;}
+    stamps[k]=ts;});
+  return stamps;
+}
+function sugg_(){const s=tab_(SUGG,SHEAD);const last=s.getLastRow();return{s:s,v:last<2?[]:s.getRange(2,1,last-1,SHEAD.length).getValues()};}
+function suggest_(items,b){
+  if(!items.length)return;const t=sugg_();const now=Date.now();
+  items.forEach(it=>{const k=String(it.key);const i=t.v.findIndex(r=>r[6]==='pending'&&String(r[4])===String(b.device)&&String(r[1])===k);
+    if(i>=0){t.s.getRange(i+2,3,1,4).setValues([["'"+String(it.value),b.by||'',String(b.device||''),now]]);}
+    else{const row=[Utilities.getUuid(),k,"'"+String(it.value),b.by||'',String(b.device||''),now,'pending',''];t.s.appendRow(row);t.v.push(row);}});
+}
+function decide_(list,by){
+  if(!list.length)return;const t=sugg_();const now=Date.now();
+  list.forEach(d=>{const i=t.v.findIndex(r=>String(r[0])===String(d.id)&&r[6]==='pending');if(i<0)return;
+    t.s.getRange(i+2,7,1,2).setValues([[d.accept?'accepted':'rejected',now]]);
+    if(d.accept)putClub_([{key:t.v[i][1],value:t.v[i][2]}],String(t.v[i][3]||'')+' (approved)');});
+}
+function claim_(b){   // become master: with no master you set a new PIN; otherwise you need the current PIN
+  const p=props_();const m=master_();const now=Date.now();const c=b.claim||{};
+  const lk=JSON.parse(p.getProperty('pinLock')||'{"n":0,"until":0}');
+  if(lk.until>now)return{err:'locked',until:lk.until};
+  if(m&&hash_(m.salt+String(c.pin||''))!==m.pin){lk.n++;if(lk.n>=5){lk.n=0;lk.until=now+10*60000;}p.setProperty('pinLock',JSON.stringify(lk));return{err:'pin'};}
+  if(!m&&String(c.newPin||'').length<4)return{err:'newpin'};
+  p.setProperty('pinLock','{"n":0,"until":0}');
+  const tok=Utilities.getUuid();const salt=m?m.salt:Utilities.getUuid();
+  const pin=c.newPin&&String(c.newPin).length>=4?hash_(salt+String(c.newPin)):m.pin;
+  p.setProperty('master',JSON.stringify({id:String(b.device||''),name:String(b.by||''),tok:hash_(tok),salt:salt,pin:pin,since:now}));
+  return{token:tok};
 }
 function doPost(e){
   const lock=LockService.getScriptLock();lock.waitLock(20000);
   try{
-    const body=JSON.parse(e.postData.contents);const rows=body.rows||[];
-    const s=sh_();const last=s.getLastRow();
+    const b=JSON.parse(e.postData.contents);
+    if(b.claim)return out_(Object.assign({ok:true,v:4},claim_(b)));
+    if(b.release){if(isMaster_(b))props_().deleteProperty('master');return out_({ok:true,v:4});}
+    const rows=b.rows||[];const s=sh_();const last=s.getLastRow();
     const have=new Set(last>1?s.getRange(2,1,last-1,1).getValues().map(r=>String(r[0])):[]);
     const add=rows.filter(r=>!have.has(String(r.key))).map(r=>HEAD.map(h=>r[h]===undefined?'':r[h]));
     if(add.length)s.getRange(last+1,1,add.length,HEAD.length).setValues(add);
-    const archived=archive_(body.archive||[],body.by);
-    const clubN=putClub_(body.club||[],body.by);
-    return out_({ok:true,v:3,added:add.length,archived:archived,club:clubN});
+    const archived=archive_(b.archive||[],b.by);
+    const m=master_();const boss=isMaster_(b);let stamps={};let rejected=[];
+    const items=b.club||[];
+    if(!m||boss)stamps=putClub_(items,b.by);else{rejected=items.map(i=>String(i.key));suggest_(items,b);}
+    suggest_(b.suggest||[],b);
+    if(boss)decide_(b.decide||[],b.by);
+    return out_({ok:true,v:4,added:add.length,archived:archived,stamps:stamps,rejected:rejected,master:boss});
   }finally{lock.releaseLock();}
 }
 function doGet(e){
-  const v=sh_().getDataRange().getValues();const h=v.shift();
-  return out_({ok:true,v:3,rows:v.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))),club:club_()});
+  const v=sh_().getDataRange().getValues();const h=v.shift();const m=master_();
+  const since=Date.now()-14*864e5;
+  const sg=sugg_().v.filter(r=>r[6]==='pending'||Number(r[7])>since).map(r=>({id:String(r[0]),key:String(r[1]),value:String(r[2]),by:String(r[3]),device:String(r[4]),createdAt:Number(r[5]),status:String(r[6])}));
+  return out_({ok:true,v:4,now:Date.now(),rows:v.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))),club:club_(),
+    master:m?{id:m.id,name:m.name,since:m.since}:null,suggestions:sg});
 }`;
 const THEMES=[['ice','#2aa6e0'],['forest','#2fa36b'],['sunset','#f08a3c'],['violet','#8b6cf0'],['rose','#e0587a']];
 
@@ -841,11 +882,11 @@ function settingsHtml(){
   if(!sub)return [['club','flame','Club name & logo'],['spot','map-pin','Swimming spot'],['members','users','Members'],['dips','snowflake','Dip defaults & voice'],['sheet','cloud-upload','Shared Sheet'],['look','palette','Appearance'],['lang','world','Language'],['water','thermometer','Water temperature source'],['perm','microphone','Permissions & tests'],['install','download','Install app on this phone'],['diag','refresh','Test connection'],['backup','upload','Backup & data'],['about','info-circle','About, license & changelog']]
    .map(([k,i,l])=>`<button class="mi" data-a="${k==='install'?'installapp':'sub'}" data-v="${k}">${ic(i)}<span>${l}</span><span style="flex:none;transform:scaleX(-1);display:inline-block">${ic('arrow-left')}</span></button>`).join('')+faqHtml();
   if(sub==='club')return `${sharedNote()}<div class="card"><label style="margin-top:0">Club name</label><input id="c_name" value="${esc(s.club.name)}" maxlength="40">
-   <label>Logo</label><div class="row"><img class="logo-lg" id="c_logo" ${s.club.logo?`src="${s.club.logo}"`:'style="visibility:hidden"'} alt=""><div><label class="btn" style="margin:0;color:var(--ink)">${ic('photo')} Choose picture<input id="c_logofile" type="file" accept="image/*" hidden></label><br><button class="ghost" style="margin-top:8px" data-a="rmlogo">Remove logo</button></div></div></div>`;
+   <label>Logo</label><div class="row"><img class="logo-lg" id="c_logo" ${s.club.logo?`src="${s.club.logo}"`:'style="visibility:hidden"'} alt=""><div><label class="btn" style="margin:0;color:var(--ink)">${ic('photo')} Choose picture<input id="c_logofile" type="file" accept="image/*" hidden></label><br><button class="ghost" style="margin-top:8px" data-a="rmlogo">Remove logo</button></div></div></div>${masterHtml()}`;
   if(sub==='spot')return `${sharedNote()}<div class="card">${spotHtml()}</div>`;
   if(sub==='members')return `${sharedNote()}<div class="card"><h2>Members</h2>${S.members.map(m=>`<div class="row sp" style="margin:6px 0"><span>${esc(m)} ${s.me===m?'<span class="chip on">me</span>':''}</span><span><button class="ghost" data-a="me" data-v="${esc(m)}">This is me</button> <button class="ghost icon" data-a="delmember" data-v="${esc(m)}" aria-label="Remove">${ic('trash')}</button></span></div>`).join('')||'<div class="sub">No members yet.</div>'}
    <div class="row" style="margin-top:10px"><input id="newm" placeholder="Add member name" style="flex:1" maxlength="30"><button class="pri" data-a="addmember">${ic('plus')}</button></div><div class="sub" style="margin-top:6px">Removing a member keeps their past dips.</div></div>`;
-  if(sub==='dips')return `<div class="card"><label style="margin-top:0">Walk-to-water countdown (seconds)</label><input id="s_prep" type="number" value="${s.prepSec}">
+  if(sub==='dips')return `${sharedNote()}<div class="card"><label style="margin-top:0">Walk-to-water countdown (seconds)</label><input id="s_prep" type="number" value="${s.prepSec}">
    <label>Time to stay in the water</label><div class="seg"><button class="${s.targetMode==='auto'?'on':''}" data-a="tmode" data-v="auto">Auto (from water temp)</button><button class="${s.targetMode==='fixed'?'on':''}" data-a="tmode" data-v="fixed">Fixed</button></div>
    ${s.targetMode==='fixed'?`<label>Fixed target (mm:ss)</label><input id="s_target" value="${fmt(s.targetSec)}">`:''}
    <label>Dip timer shows</label><div class="seg"><button class="${s.timerShow!=='down'?'on':''}" data-a="tshow" data-v="up">Time in the water</button><button class="${s.timerShow==='down'?'on':''}" data-a="tshow" data-v="down">Countdown to target</button></div>
@@ -859,6 +900,7 @@ function settingsHtml(){
    <button class="pri" style="margin-top:10px" data-a="sync">${ic('refresh')} Sync now</button>
    <div class="sub" style="margin-top:6px">${s.lastSync?'Last sync '+ago(s.lastSync):'Never synced'} · ${S.dips.filter(d=>!d.synced).length} dip(s) waiting</div>
    <div class="sub" style="margin-top:6px">The app syncs by itself when it opens and within a few minutes after a dip.</div>
+   ${!s.oldScript&&s.scriptV&&s.scriptV<4?'<div class="warn" style="margin-top:8px">Update the sheet script to version 4 for the master phone and the sheet clock: copy the script below into Apps Script, then Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.</div>':''}
    ${s.oldScript?'<div class="warn" style="margin-top:8px">Your sheet uses an older script, so club details are not shared and deleted dips may stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same.</div>':''}</div>
    ${s.sheetUrl?`<div class="card"><h2>Connect another phone</h2><div class="sub">Scan this code with the other phone’s camera, or send the link. The other phone is connected to the same sheet straight away.</div>
    <div id="qr" class="qr"></div><button class="wide" data-a="sharejoin">${ic('share')} Share link</button></div>`:''}
@@ -893,7 +935,7 @@ async function savePage(){
   if(sub==='spot'){if(!SP.result){toast('Pick a city first');return}s.spot=SP.result;S.cache={};}
   if(sub==='dips')readDips();
   if(sub==='sheet')s.sheetUrl=g('#s_sheet').value.trim();
-  save();dirty=false;toast('Saved');go('settings');refreshDataIfSpot();
+  save();dirty=false;toast(Date.now()-lastSugg<1000?T('Sent to {0} for approval',masterName()):'Saved');go('settings');refreshDataIfSpot();
 }
 function refreshDataIfSpot(){if(S.settings.spot&&!S.cache.fetched)refreshData()}
 function readDips(){const s=S.settings,g=id=>$(id);if(!g('#s_prep'))return;s.prepSec=Math.max(5,+g('#s_prep').value||60);s.voice=g('#s_voice').checked;s.beep=g('#s_beep').checked;s.sayMin=g('#s_saymin').checked;s.keywords=g('#s_kw').value||'stop';s.lang=g('#s_lang').value;const t=g('#s_target');if(t)s.targetSec=parseMS(t.value)||180}
@@ -948,19 +990,33 @@ function sheetRows(list){const out=[],safe=t=>/^[=+\-@]/.test(t||'')?"'"+t:(t||'
 const hashS=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)+'.'+t.length};
 function clubValues(){
   const st=S.settings,v={name:st.club.name||'',logo:st.club.logo||'',spot:st.spot?JSON.stringify(st.spot):''};
+  v.dips=JSON.stringify({prepSec:st.prepSec,targetMode:st.targetMode,targetSec:st.targetSec,keywords:st.keywords,lang:st.lang});
   for(const m of S.members)v['member:'+m]='1';
   for(const k of Object.keys(S.clubSync||{}))if(k.startsWith('member:')&&!(k in v))v[k]='0';   // removed member
   return v;
 }
+const devId=()=>{const s=S.settings;if(!s.devId){s.devId=uid()+uid()}return s.devId};
+const isMaster=()=>!!(S.master&&S.settings.masterTok&&S.master.id===S.settings.devId);
+const locked=()=>!!(S.settings.sheetUrl&&S.settings.scriptV>=4&&S.master&&!isMaster());
+const masterName=()=>S.master?(S.master.name||tr('the master')):'';
+let lastSugg=0;
+function queueSuggest(k,val){S.outbox=(S.outbox||[]).filter(o=>o.key!==k);S.outbox.push({key:k,value:val});lastSugg=Date.now()}
 function detectClub(){   // called from save(): marks club details changed on this phone
-  if(!S.clubSync||!S.settings||!S.settings.sheetUrl)return;const v=clubValues(),now=Date.now();
-  for(const [k,val] of Object.entries(v)){const L=S.clubSync[k];if(L&&L.h!==hashS(val)){L.h=hashS(val);L.ts=now;L.dirty=true}}
+  if(!S.clubSync||!S.settings||!S.settings.sheetUrl)return;const v=clubValues(),now=Date.now(),lk=locked();
+  for(const [k,val] of Object.entries(v)){const L=S.clubSync[k];
+    if(L&&L.h!==hashS(val)){
+      if(lk){queueSuggest(k,val);   // not the master: send as a suggestion and keep the club value
+        if(L.v!=null)applyClub(k,L.v);else{L.h=hashS(val);L.ts=0}}
+      else{L.h=hashS(val);L.ts=now;L.dirty=true}}
+    else if(!L&&lk&&k.startsWith('member:')&&val==='1'&&!(S.outbox||[]).some(o=>o.key===k)){queueSuggest(k,val);S.clubSync[k]={h:hashS(val),ts:0,dirty:false,local:true}}}
+  if(lk&&Date.now()-lastSugg<50)setTimeout(()=>{if(navigator.onLine)sync(true)},300);
 }
 function applyClub(k,val){
   const st=S.settings;
   if(k==='name'){if(val)st.club.name=val}
   else if(k==='logo')st.club.logo=val;
-  else if(k==='spot'){try{st.spot=val?JSON.parse(val):null;S.cache={};return'spot'}catch{}}
+  else if(k==='spot'){try{const nv=val?JSON.parse(val):null;if(JSON.stringify(nv)!==JSON.stringify(st.spot)){st.spot=nv;S.cache={};return'spot'}}catch{}}
+  else if(k==='dips'){try{const d=JSON.parse(val);for(const f of ['prepSec','targetMode','targetSec','keywords','lang'])if(d[f]!=null)st[f]=d[f]}catch{}}
   else if(k.startsWith('member:')){const m=k.slice(7);if(val==='1'&&!S.members.includes(m))S.members.push(m);if(val==='0')S.members=S.members.filter(x=>x!==m)}
 }
 async function sheetLogo(url){   // a sheet cell holds max 50,000 characters: shrink the logo until it fits
@@ -969,18 +1025,70 @@ async function sheetLogo(url){   // a sheet cell holds max 50,000 characters: sh
   for(const [px,q] of [[320,.9],[256,.85],[192,.8],[128,.75],[96,.7]]){const u=await blobToUrl(await shrink(b,px,'image/webp',q));if(u.length<45000)return u}
   return '';
 }
-function reconcileClub(remote){   // returns the items this phone must upload
-  const R=new Map(remote.map(r=>[r.key,r])),cur=clubValues(),out=[];let spot=false;
+function reconcileClub(remote,v4){   // returns the items this phone must upload
+  const R=new Map(remote.map(r=>[r.key,r])),cur=clubValues(),out=[],lk=locked();let spot=false;
   const keys=new Set([...Object.keys(cur),...R.keys()]);
+  const take=(k,r)=>{if(applyClub(k,r.value))spot=true;S.clubSync[k]={h:hashS(r.value),ts:r.updatedAt,dirty:false,v:r.value}};
   for(const k of keys){
     const L=S.clubSync[k],r=R.get(k);
-    if(!L){ if(r){if(applyClub(k,r.value))spot=true;S.clubSync[k]={h:hashS(r.value),ts:r.updatedAt,dirty:false}}
-            else if(cur[k]!==''&&cur[k]!=null){S.clubSync[k]={h:hashS(cur[k]),ts:Date.now(),dirty:true}} continue}
-    if(r&&r.updatedAt>L.ts){if(applyClub(k,r.value))spot=true;L.h=hashS(r.value);L.ts=r.updatedAt;L.dirty=false;continue}
+    if(!L){ if(r)take(k,r);
+            else if(cur[k]!==''&&cur[k]!=null){if(lk){S.clubSync[k]={h:hashS(cur[k]),ts:0,dirty:false,local:true};if(k.startsWith('member:')&&cur[k]==='1')queueSuggest(k,'1')}else S.clubSync[k]={h:hashS(cur[k]),ts:v4?0:Date.now(),dirty:true}} continue}
+    if(L.local&&!r)continue;                                   // waiting for the master to decide
+    if(L.dirty&&lk){queueSuggest(k,cur[k]);L.dirty=false;if(r)take(k,r);continue}
+    if(r&&r.updatedAt>L.ts&&!(v4&&L.dirty)){take(k,r);continue}  // v4: a change still waiting on this phone is newer than the sheet
     if(L.dirty)out.push(k);
   }
   for(const k of Object.keys(cur))if(S.clubSync[k]&&S.clubSync[k].dirty&&!out.includes(k))out.push(k);
+  if(lk&&(S.outbox||[]).length)setTimeout(()=>{if(navigator.onLine)sync(true)},1500);   // send new suggestions right away
   return {keys:out,spot};
+}
+
+/* ====== master phone ====== */
+let PINV={};
+function suggLabel(x){const k=x.key,v=x.value;
+  if(k==='name')return T('Club name “{0}”',v);if(k==='logo')return v?tr('New club logo'):tr('Remove club logo');
+  if(k==='spot'){try{return T('Swimming spot {0}',JSON.parse(v).city||'')}catch{return tr('Swimming spot')}}
+  if(k.startsWith('member:'))return T(v==='1'?'Add member {0}':'Remove member {0}',k.slice(7));
+  if(k==='dips'){try{const d=JSON.parse(v);return T('Dip defaults: countdown {0} s, target {1}, stop words “{2}”',d.prepSec,d.targetMode==='fixed'?fmt(d.targetSec):tr('auto'),d.keywords)}catch{return tr('Dip defaults')}}
+  return k}
+async function postSheet(body){const r=await fetch(S.settings.sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({by:S.settings.me||'',device:devId(),token:S.settings.masterTok||''},body))});return r.json()}
+async function pinDialog(title,msg,fields){PINV={};
+  const v=await dlg({title,body:`<p>${msg}</p>${fields.map(([id,l])=>`<label>${l}</label><input id="${id}" type="password" inputmode="numeric" autocomplete="off">`).join('')}`,actions:[{label:'Cancel',v:false,cls:'ghost'},{label:'OK',v:true,cls:'pri'}]});
+  return v===true?PINV:null}
+async function masterClaim(kind){
+  if(!navigator.onLine){toast('No internet');return}
+  let body;
+  if(kind==='new'){const r=await pinDialog(tr('Make this phone the master'),tr('Choose a club PIN (at least 4 digits). Keep it in a safe place: another phone needs it to take over.'),[['pin1',tr('New PIN')],['pin2',tr('Repeat PIN')]]);if(!r)return;
+    if(!r.pin1||r.pin1.length<4){toast('The PIN needs at least 4 digits');return}if(r.pin1!==r.pin2){toast('The two PINs are different');return}body={claim:{newPin:r.pin1}}}
+  else if(kind==='take'){const r=await pinDialog(tr('Take over as master'),T('Enter the club PIN. {0} stops being the master.',masterName()),[['pin1',tr('Club PIN')]]);if(!r)return;body={claim:{pin:r.pin1||''}}}
+  else{const r=await pinDialog(tr('Change PIN'),tr('Enter the current PIN and the new one.'),[['pin0',tr('Current PIN')],['pin1',tr('New PIN')],['pin2',tr('Repeat PIN')]]);if(!r)return;
+    if(!r.pin1||r.pin1.length<4){toast('The PIN needs at least 4 digits');return}if(r.pin1!==r.pin2){toast('The two PINs are different');return}body={claim:{pin:r.pin0||'',newPin:r.pin1}}}
+  try{const j=await postSheet(body);
+    if(j.err==='pin'){toast('Wrong PIN',3500);return}if(j.err==='locked'){toast(T('Too many wrong PINs – try again after {0}',fmtTime(j.until)),5000);return}
+    if(!j.token){toast('Could not change the master – update the sheet script (version 4)',5000);return}
+    S.settings.masterTok=j.token;S.master={id:devId(),name:S.settings.me||''};
+    for(const L of Object.values(S.clubSync||{}))if(L.local){L.local=false;L.dirty=true}   // own pending members go straight in
+    S.outbox=[];save();toast(kind==='pin'?'PIN changed':'This phone is now the master');await sync(true);render()}
+  catch(e){toast(T('Sync failed: {0} (check URL & deployment access)',e.message||e),4500)}
+}
+async function masterRelease(){
+  if(!(await confirmD(tr('Stop being the master?'),tr('Every phone can then change the club details again.'),tr('Stop'),tr('Cancel'))))return;
+  try{await postSheet({release:true});S.settings.masterTok='';S.master=null;save();await sync(true);render();toast('No master phone any more')}catch(e){toast(String(e.message||e))}
+}
+function decideSugg(id,accept){S.decide=(S.decide||[]).concat([{id,accept}]);S.sugg=(S.sugg||[]).map(x=>x.id===id?{...x,status:accept?'accepted':'rejected'}:x);S.settings.suggSeen=Math.max(0,(S.settings.suggSeen||1)-1);save();render();sync(true).then(()=>render())}
+function masterHtml(){
+  const s=S.settings;if(!s.sheetUrl)return '';
+  if(s.scriptV&&s.scriptV<4)return `<div class="card"><h2>Master phone</h2><div class="warn">A master phone needs the new sheet script (version 4). Update it in Settings › Shared Sheet.</div></div>`;
+  const pend=(S.sugg||[]).filter(x=>x.status==='pending'),mineP=(S.outbox||[]).map(o=>({key:o.key,value:o.value,status:'sending'})).concat((S.sugg||[]).filter(x=>x.device===s.devId));
+  const row=x=>`<div class="pcard"><div>${x.key==='logo'&&x.value?`<img src="${x.value}" style="height:40px;border-radius:8px;vertical-align:middle;margin-right:8px" alt="">`:''}${esc(suggLabel(x))}</div>`;
+  if(isMaster())return `<div class="card"><h2>Master phone</h2><div class="good">This phone is the master. Club name, logo, swimming spot, members and dip defaults on the other phones follow this phone. Their changes come here as suggestions.</div>
+    ${pend.length?`<h2 style="margin-top:12px">${T('Suggestions ({0})',pend.length)}</h2>${pend.map(x=>row(x)+`<div class="sub">${esc(x.by||tr('Unknown'))} · ${ago(x.createdAt)}</div><div class="row" style="margin-top:6px"><button class="ghost" data-a="sugg" data-v="${esc(x.id)}|0">${ic('x')} Reject</button><button class="pri" data-a="sugg" data-v="${esc(x.id)}|1">${ic('check')} Accept</button></div></div>`).join('')}`:'<div class="sub" style="margin-top:8px">No suggestions waiting.</div>'}
+    <div class="row wrap" style="margin-top:10px"><button data-a="master" data-v="pin">Change PIN</button><button class="ghost" data-a="masterOff">Stop being the master</button></div></div>`;
+  if(S.master)return `<div class="card"><h2>Master phone</h2><div class="warn">${T('Managed by {0}. Changes you save to the club name, logo, swimming spot, members or dip defaults are sent to them as suggestions.',esc(masterName()))}</div>
+    ${mineP.length?`<h2 style="margin-top:12px">Your suggestions</h2>${mineP.map(x=>row(x)+`<div class="sub">${tr(x.status==='sending'?'waiting to send':x.status==='pending'?'waiting for approval':x.status==='accepted'?'accepted':'not accepted')}</div></div>`).join('')}`:''}
+    <button style="margin-top:10px" data-a="master" data-v="take">Take over with the club PIN</button></div>`;
+  return `<div class="card"><h2>Master phone</h2><div class="sub">No master yet: every phone can change the club details, and the latest change wins. Make one phone the master so the club name, logo, swimming spot, members and dip defaults on all phones follow it. The others can still suggest changes.</div>
+    <button class="pri" style="margin-top:10px" data-a="master" data-v="new">Make this phone the master</button></div>`;
 }
 /* Shared sheet sync. Runs quietly when the app opens, comes back to the screen or goes online,
    and every 2 min while dips are waiting, so the other phone sees a new dip within minutes. */
@@ -991,16 +1099,25 @@ async function sync(quiet=false){
   if(syncing)return false;syncing=true;lastSyncTry=Date.now();let ok=false,n=0;
   try{if(!quiet)toast('Syncing…');
     const pending=S.dips.filter(d=>!d.synced),rows=sheetRows(pending),gone=(S.deleted||[]).slice();
-    if(rows.length||gone.length){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows,archive:gone,by:S.settings.me||''})});const j=await r.json();if(!j.ok)throw new Error('upload failed');pending.forEach(d=>d.synced=true);
+    const sug=(S.outbox||[]).slice(),dec=(S.decide||[]).slice();
+    for(const o of sug)if(o.key==='logo')o.value=await sheetLogo(o.value);
+    if(rows.length||gone.length||sug.length||dec.length){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows,archive:gone,by:S.settings.me||'',device:devId(),token:S.settings.masterTok||'',suggest:sug,decide:dec})});const j=await r.json();if(!j.ok)throw new Error('upload failed');pending.forEach(d=>d.synced=true);
       if(gone.length&&j.v>=2)S.deleted=(S.deleted||[]).filter(id=>!gone.includes(id));  // old script ignores deletions
+      if(j.v>=4){S.outbox=(S.outbox||[]).filter(o=>!sug.some(x=>x.key===o.key&&x.value===o.value));S.decide=(S.decide||[]).filter(d=>!dec.includes(d))}
       save()}
     const j=await (await fetch(u)).json();if(!j.ok)throw new Error('download failed');
-    S.settings.oldScript=!(j.v>=3);
+    S.settings.oldScript=!(j.v>=3);S.settings.scriptV=+j.v||0;const v4=j.v>=4;
+    if(v4){const wasM=isMaster();S.master=j.master||null;if(S.settings.masterTok&&!isMaster()){S.settings.masterTok='';if(wasM)setTimeout(()=>toast(T('{0} is now the master phone',masterName()),5000),0)}
+      const prevS=new Map((S.sugg||[]).map(x=>[x.id,x.status]));S.sugg=Array.isArray(j.suggestions)?j.suggestions:[];
+      const mine=S.sugg.filter(x=>x.device===S.settings.devId&&x.status!=='pending'&&prevS.get(x.id)==='pending');
+      if(mine.length)setTimeout(()=>toast(mine.map(x=>T(x.status==='accepted'?'Accepted: {0}':'Not accepted: {0}',suggLabel(x))).join(' · '),6000),0);
+      for(const x of mine)if(x.status==='rejected'&&x.key.startsWith('member:')){const L=S.clubSync[x.key];if(L&&L.local){delete S.clubSync[x.key];S.members=S.members.filter(m=>m!==x.key.slice(7))}}
+      if(isMaster()){const n=S.sugg.filter(x=>x.status==='pending').length,seen=S.settings.suggSeen||0;if(n>seen)setTimeout(()=>toast(T('{0} suggested club change(s) – see Settings › Club',n),6000),0);S.settings.suggSeen=n}}
     const del=new Set(S.deleted||[]);S.club=j.rows.filter(r=>!del.has(String(r.dipId)));
-    if(Array.isArray(j.club)){const rc=reconcileClub(j.club.map(c=>({key:String(c.key),value:String(c.value??''),updatedAt:+c.updatedAt||0})));
+    if(Array.isArray(j.club)){const rc=reconcileClub(j.club.map(c=>({key:String(c.key),value:String(c.value??''),updatedAt:+c.updatedAt||0})),v4);
       if(rc.keys.length){const cur=clubValues(),items=[];for(const k of rc.keys){const val=k==='logo'?await sheetLogo(cur[k]):cur[k];items.push({key:k,value:val,updatedAt:S.clubSync[k].ts})}
-        const r2=await (await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:[],club:items,by:S.settings.me||''})})).json();
-        if(r2.ok)rc.keys.forEach(k=>S.clubSync[k].dirty=false)}
+        const r2=await (await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rows:[],club:items,by:S.settings.me||'',device:devId(),token:S.settings.masterTok||''})})).json();
+        if(r2.ok)items.forEach(it=>{const L=S.clubSync[it.key];L.dirty=false;L.v=it.value;if(r2.stamps&&r2.stamps[it.key])L.ts=r2.stamps[it.key];if(r2.rejected&&r2.rejected.includes(it.key)){L.ts=0;L.v=null}})}
       if(rc.spot)setTimeout(refreshData,0)}S.settings.lastSync=Date.now();syncErr='';save();ok=true;n=new Set(j.rows.map(r=>r.dipId)).size;
   }catch(e){syncErr=e.message||String(e)}
   syncing=false;                                                   // before render, so the status line is up to date
@@ -1016,7 +1133,7 @@ function autoSync(){
   sync(true);
 }
 setInterval(()=>{if(S.dips.some(d=>!d.synced))autoSync()},2*60e3);
-const sharedNote=()=>S.settings.sheetUrl&&!S.settings.oldScript?'<div class="sub" style="margin:4px 2px 8px">Shared with the other phones through the shared sheet.</div>':'';
+const sharedNote=()=>locked()?`<div class="warn" style="margin:4px 2px 8px">${T('Managed by {0} – what you save here is sent to them as a suggestion.',esc(masterName()))}</div>`:S.settings.sheetUrl&&!S.settings.oldScript?'<div class="sub" style="margin:4px 2px 8px">'+(isMaster()?tr('This phone is the master: changes here go to all phones.'):tr('Shared with the other phones through the shared sheet.'))+'</div>':'';
 function syncLine(){
   const s=S.settings;if(!s.sheetUrl)return'';const n=S.dips.filter(d=>!d.synced).length;
   const t=syncing?'Syncing…':s.oldScript?'Update the sheet script – see Settings › Shared Sheet':syncErr&&n?(n===1?'1 dip waiting to upload – tap to retry':`${n} dips waiting to upload – tap to retry`):syncErr?'Sync failed – tap to retry':n?(n===1?'1 dip waiting to upload':`${n} dips waiting to upload`):s.lastSync?'Synced '+ago(s.lastSync):'Not synced yet – tap to sync';
@@ -1259,13 +1376,16 @@ document.addEventListener('click',async ev=>{
     case'pickcity':dirty=true;spotPickCity(+v);break;
     case'picklake':dirty=true;spotPickLake(+v);break;
     /* settings */
-    case'rmlogo':s.club.logo='';save();render();break;
+    case'rmlogo':s.club.logo='';save();render();if(Date.now()-lastSugg<1000)toast(T('Sent to {0} for approval',masterName()));break;
+    case'master':masterClaim(v);break;
+    case'masterOff':masterRelease();break;
+    case'sugg':{const[id,acc]=v.split('|');decideSugg(id,acc==='1');break}
     case'theme':s.theme=v;save();render();break;
     case'mode':s.mode=v;save();render();break;
     case'iconstyle':s.iconStyle=v;save();render();break;
     case'me':s.me=v;save();render();break;
-    case'addmember':{const n=$('#newm').value.trim();if(n&&!S.members.includes(n)){S.members.push(n);if(!s.me)s.me=n;save();render()}break}
-    case'delmember':if(await confirmD('Remove member',`Remove ${esc(v)} from the list? Past dips are kept.`,'Remove','Cancel',true)){S.members=S.members.filter(m=>m!==v);save();render()}break;
+    case'addmember':{const n=$('#newm').value.trim();if(n&&!S.members.includes(n)){S.members.push(n);if(!s.me)s.me=n;save();render();if(Date.now()-lastSugg<1000)toast(T('Sent to {0} for approval',masterName()))}break}
+    case'delmember':if(await confirmD('Remove member',`Remove ${esc(v)} from the list? Past dips are kept.`,'Remove','Cancel',true)){S.members=S.members.filter(m=>m!==v);save();render();if(Date.now()-lastSugg<1000)toast(T('Sent to {0} for approval',masterName()))}break;
     case'tmode':readDips();s.targetMode=v;dirty=true;render();break;
     case'tshow':readDips();s.timerShow=v;dirty=true;render();break;
     case'testvoice':{readDips();const el=$('#vtest');el.textContent='';stopListen();listen(()=>{stopListen();el.textContent='✅ Keyword recognised!'},el);setTimeout(()=>{if(listening){stopListen();el.textContent+=' (test ended)'}},15000);break}
@@ -1318,7 +1438,7 @@ document.addEventListener('click',async ev=>{
     case'discardActive':localStorage.removeItem(ACTIVE);render();break;
   }
 });
-document.addEventListener('input',e=>{if(page==='settings'&&sub&&['club','dips','sheet'].includes(sub)&&e.target.closest('#main'))dirty=true;if(e.target.id==='sp_q')SP.q=e.target.value});
+document.addEventListener('input',e=>{if(/^pin\d$/.test(e.target.id||''))PINV[e.target.id]=e.target.value;if(page==='settings'&&sub&&['club','dips','sheet'].includes(sub)&&e.target.closest('#main'))dirty=true;if(e.target.id==='sp_q')SP.q=e.target.value});
 document.addEventListener('change',async ev=>{
   const id=ev.target.id;
   if(id==='w_lang'){wizRead();setAppLang(ev.target.value,true);return}

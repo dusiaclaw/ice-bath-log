@@ -642,3 +642,62 @@ Update the sheet script to remove deleted dips – see Settings ||| Aktualisiere
 Your sheet uses an older script, so club details are not shared and deleted dips may stay in the sheet. Copy the new script below into Apps Script, then choose Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same. ||| Deine Tabelle nutzt ein älteres Skript, daher werden Club-Angaben nicht geteilt und gelöschte Eisbäder bleiben eventuell in der Tabelle. Kopiere das neue Skript unten in Apps Script und wähle dann Bereitstellen › Bereitstellungen verwalten › Bearbeiten › Version: Neue Version › Bereitstellen. Die URL bleibt gleich. ||| Ta feuille utilise un ancien script : les infos du club ne sont pas partagées et les bains supprimés peuvent y rester. Copie le nouveau script ci-dessous dans Apps Script, puis choisis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même. ||| Il tuo foglio usa uno script vecchio: i dati del club non vengono condivisi e i bagni eliminati possono restare nel foglio. Copia il nuovo script qui sotto in Apps Script, poi scegli Esegui il deployment › Gestisci deployment › Modifica › Versione: Nuova versione › Esegui il deployment. L’URL resta lo stesso.
 Update the sheet script – see Settings › Shared Sheet ||| Tabellen-Skript aktualisieren – siehe Einstellungen › Gemeinsame Tabelle ||| Mets à jour le script de la feuille – voir Paramètres › Feuille partagée ||| Aggiorna lo script del foglio – vedi Impostazioni › Foglio condiviso
 Shared with the other phones through the shared sheet. ||| Wird über die gemeinsame Tabelle mit den anderen Handys geteilt. ||| Partagé avec les autres téléphones via la feuille partagée. ||| Condiviso con gli altri telefoni tramite il foglio condiviso.
+# ---------- master phone (v2.4.1) ----------
+the master ||| das Master-Handy ||| le téléphone maître ||| il telefono master
+New club logo ||| Neues Club-Logo ||| Nouveau logo du club ||| Nuovo logo del club
+Remove club logo ||| Club-Logo entfernen ||| Retirer le logo du club ||| Rimuovi il logo del club
+Swimming spot ||| Badeplatz ||| Lieu de baignade ||| Luogo di bagno
+auto ||| auto ||| auto ||| auto
+Dip defaults ||| Bad-Einstellungen ||| Réglages du bain ||| Impostazioni del bagno
+Master phone ||| Master-Handy ||| Téléphone maître ||| Telefono master
+Make this phone the master ||| Dieses Handy zum Master machen ||| Faire de ce téléphone le maître ||| Rendi questo telefono il master
+Choose a club PIN (at least 4 digits). Keep it in a safe place: another phone needs it to take over. ||| Wähle eine Club-PIN (mindestens 4 Ziffern). Bewahre sie gut auf: Ein anderes Handy braucht sie, um zu übernehmen. ||| Choisissez un PIN du club (au moins 4 chiffres). Gardez-le en lieu sûr : un autre téléphone en a besoin pour reprendre le rôle. ||| Scegli un PIN del club (almeno 4 cifre). Conservalo bene: un altro telefono ne ha bisogno per subentrare.
+New PIN ||| Neue PIN ||| Nouveau PIN ||| Nuovo PIN
+Repeat PIN ||| PIN wiederholen ||| Répéter le PIN ||| Ripeti il PIN
+Take over as master ||| Als Master übernehmen ||| Devenir le maître ||| Subentra come master
+Club PIN ||| Club-PIN ||| PIN du club ||| PIN del club
+Change PIN ||| PIN ändern ||| Changer le PIN ||| Cambia PIN
+Enter the current PIN and the new one. ||| Gib die aktuelle und die neue PIN ein. ||| Saisissez le PIN actuel et le nouveau. ||| Inserisci il PIN attuale e quello nuovo.
+Current PIN ||| Aktuelle PIN ||| PIN actuel ||| PIN attuale
+The PIN needs at least 4 digits ||| Die PIN braucht mindestens 4 Ziffern ||| Le PIN doit avoir au moins 4 chiffres ||| Il PIN deve avere almeno 4 cifre
+The two PINs are different ||| Die beiden PINs sind verschieden ||| Les deux PIN sont différents ||| I due PIN sono diversi
+Wrong PIN ||| Falsche PIN ||| PIN incorrect ||| PIN errato
+Could not change the master – update the sheet script (version 4) ||| Master konnte nicht geändert werden – Sheet-Skript aktualisieren (Version 4) ||| Impossible de changer le maître – mettez à jour le script de la feuille (version 4) ||| Impossibile cambiare il master – aggiorna lo script del foglio (versione 4)
+PIN changed ||| PIN geändert ||| PIN modifié ||| PIN cambiato
+This phone is now the master ||| Dieses Handy ist jetzt der Master ||| Ce téléphone est maintenant le maître ||| Questo telefono ora è il master
+No master phone any more ||| Kein Master-Handy mehr ||| Plus de téléphone maître ||| Nessun telefono master
+Stop being the master? ||| Nicht mehr Master sein? ||| Ne plus être le maître ? ||| Smettere di essere il master?
+Every phone can then change the club details again. ||| Dann kann wieder jedes Handy die Club-Angaben ändern. ||| Chaque téléphone pourra alors à nouveau modifier les informations du club. ||| Poi ogni telefono potrà di nuovo modificare i dati del club.
+Stop ||| Beenden ||| Arrêter ||| Smetti
+Stop being the master ||| Nicht mehr Master sein ||| Ne plus être le maître ||| Smetti di essere il master
+A master phone needs the new sheet script (version 4). Update it in Settings › Shared Sheet. ||| Ein Master-Handy braucht das neue Sheet-Skript (Version 4). Aktualisiere es unter Einstellungen › Geteiltes Sheet. ||| Un téléphone maître nécessite le nouveau script de la feuille (version 4). Mettez-le à jour dans Paramètres › Feuille partagée. ||| Un telefono master richiede il nuovo script del foglio (versione 4). Aggiornalo in Impostazioni › Foglio condiviso.
+This phone is the master. Club name, logo, swimming spot, members and dip defaults on the other phones follow this phone. Their changes come here as suggestions. ||| Dieses Handy ist der Master. Clubname, Logo, Badeplatz, Mitglieder und Bad-Einstellungen der anderen Handys folgen diesem Handy. Ihre Änderungen kommen hier als Vorschläge an. ||| Ce téléphone est le maître. Le nom du club, le logo, le lieu de baignade, les membres et les réglages du bain des autres téléphones suivent ce téléphone. Leurs modifications arrivent ici comme suggestions. ||| Questo telefono è il master. Nome del club, logo, luogo di bagno, membri e impostazioni del bagno degli altri telefoni seguono questo telefono. Le loro modifiche arrivano qui come proposte.
+No suggestions waiting. ||| Keine Vorschläge offen. ||| Aucune suggestion en attente. ||| Nessuna proposta in attesa.
+Reject ||| Ablehnen ||| Refuser ||| Rifiuta
+Accept ||| Annehmen ||| Accepter ||| Accetta
+Your suggestions ||| Deine Vorschläge ||| Vos suggestions ||| Le tue proposte
+waiting to send ||| wartet auf Senden ||| en attente d’envoi ||| in attesa di invio
+waiting for approval ||| wartet auf Freigabe ||| en attente d’approbation ||| in attesa di approvazione
+accepted ||| angenommen ||| acceptée ||| accettata
+not accepted ||| nicht angenommen ||| non acceptée ||| non accettata
+Take over with the club PIN ||| Mit der Club-PIN übernehmen ||| Reprendre avec le PIN du club ||| Subentra con il PIN del club
+No master yet: every phone can change the club details, and the latest change wins. Make one phone the master so the club name, logo, swimming spot, members and dip defaults on all phones follow it. The others can still suggest changes. ||| Noch kein Master: Jedes Handy kann die Club-Angaben ändern, die neueste Änderung gilt. Mach ein Handy zum Master, damit Clubname, Logo, Badeplatz, Mitglieder und Bad-Einstellungen auf allen Handys ihm folgen. Die anderen können weiterhin Änderungen vorschlagen. ||| Pas encore de maître : chaque téléphone peut modifier les informations du club, la dernière modification l’emporte. Faites d’un téléphone le maître pour que le nom du club, le logo, le lieu de baignade, les membres et les réglages du bain le suivent sur tous les téléphones. Les autres peuvent toujours proposer des modifications. ||| Nessun master: ogni telefono può modificare i dati del club e vale l’ultima modifica. Rendi un telefono il master perché nome del club, logo, luogo di bagno, membri e impostazioni del bagno lo seguano su tutti i telefoni. Gli altri possono ancora proporre modifiche.
+This phone is the master: changes here go to all phones. ||| Dieses Handy ist der Master: Änderungen hier gelten für alle Handys. ||| Ce téléphone est le maître : les modifications faites ici s’appliquent à tous les téléphones. ||| Questo telefono è il master: le modifiche fatte qui valgono per tutti i telefoni.
+Update the sheet script to version 4 for the master phone and the sheet clock: copy the script below into Apps Script, then Deploy › Manage deployments › Edit › Version: New version › Deploy. The URL stays the same. ||| Aktualisiere das Sheet-Skript auf Version 4 für das Master-Handy und die Sheet-Uhr: Kopiere das Skript unten in Apps Script, dann Bereitstellen › Bereitstellungen verwalten › Bearbeiten › Version: Neue Version › Bereitstellen. Die URL bleibt gleich. ||| Mettez à jour le script de la feuille vers la version 4 pour le téléphone maître et l’horloge de la feuille : copiez le script ci-dessous dans Apps Script, puis Déployer › Gérer les déploiements › Modifier › Version : Nouvelle version › Déployer. L’URL reste la même. ||| Aggiorna lo script del foglio alla versione 4 per il telefono master e l’orologio del foglio: copia lo script qui sotto in Apps Script, poi Esegui il deployment › Gestisci deployment › Modifica › Versione: Nuova versione › Esegui il deployment. L’URL resta lo stesso.
+{0} is now the master phone ||| {0} ist jetzt das Master-Handy ||| {0} est maintenant le téléphone maître ||| {0} ora è il telefono master
+Accepted: {0} ||| Angenommen: {0} ||| Acceptée : {0} ||| Accettata: {0}
+Not accepted: {0} ||| Nicht angenommen: {0} ||| Non acceptée : {0} ||| Non accettata: {0}
+{0} suggested club change(s) – see Settings › Club ||| {0} vorgeschlagene Club-Änderung(en) – siehe Einstellungen › Club ||| {0} modification(s) du club proposée(s) – voir Paramètres › Club ||| {0} modifica/e del club proposta/e – vedi Impostazioni › Club
+{0} suggested club change(s) – tap to review ||| {0} vorgeschlagene Club-Änderung(en) – zum Prüfen tippen ||| {0} modification(s) du club proposée(s) – touchez pour vérifier ||| {0} modifica/e del club proposta/e – tocca per vedere
+Club name “{0}” ||| Clubname „{0}“ ||| Nom du club « {0} » ||| Nome del club «{0}»
+Swimming spot {0} ||| Badeplatz {0} ||| Lieu de baignade {0} ||| Luogo di bagno {0}
+Add member {0} ||| Mitglied {0} hinzufügen ||| Ajouter le membre {0} ||| Aggiungi il membro {0}
+Remove member {0} ||| Mitglied {0} entfernen ||| Retirer le membre {0} ||| Rimuovi il membro {0}
+Dip defaults: countdown {0} s, target {1}, stop words “{2}” ||| Bad-Einstellungen: Countdown {0} s, Ziel {1}, Stoppwörter „{2}“ ||| Réglages du bain : compte à rebours {0} s, objectif {1}, mots d’arrêt « {2} » ||| Impostazioni del bagno: conto alla rovescia {0} s, obiettivo {1}, parole di stop «{2}»
+Enter the club PIN. {0} stops being the master. ||| Gib die Club-PIN ein. {0} ist dann nicht mehr Master. ||| Saisissez le PIN du club. {0} ne sera plus le maître. ||| Inserisci il PIN del club. {0} non sarà più il master.
+Too many wrong PINs – try again after {0} ||| Zu viele falsche PINs – versuche es nach {0} wieder ||| Trop de PIN incorrects – réessayez après {0} ||| Troppi PIN errati – riprova dopo le {0}
+Suggestions ({0}) ||| Vorschläge ({0}) ||| Suggestions ({0}) ||| Proposte ({0})
+Managed by {0}. Changes you save to the club name, logo, swimming spot, members or dip defaults are sent to them as suggestions. ||| Verwaltet von {0}. Was du an Clubname, Logo, Badeplatz, Mitgliedern oder Bad-Einstellungen speicherst, geht als Vorschlag an {0}. ||| Géré par {0}. Les modifications du nom du club, du logo, du lieu de baignade, des membres ou des réglages du bain lui sont envoyées comme suggestions. ||| Gestito da {0}. Le modifiche a nome del club, logo, luogo di bagno, membri o impostazioni del bagno gli vengono inviate come proposte.
+Managed by {0} – what you save here is sent to them as a suggestion. ||| Verwaltet von {0} – was du hier speicherst, geht als Vorschlag an {0}. ||| Géré par {0} – ce que vous enregistrez ici lui est envoyé comme suggestion. ||| Gestito da {0} – ciò che salvi qui gli viene inviato come proposta.
+Sent to {0} for approval ||| Zur Freigabe an {0} gesendet ||| Envoyé à {0} pour approbation ||| Inviato a {0} per l’approvazione
+No internet ||| Kein Internet ||| Pas d’internet ||| Nessuna connessione internet
