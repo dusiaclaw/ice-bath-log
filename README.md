@@ -11,7 +11,7 @@ Open the app's web address in Chrome → menu → **Install app**. Microphone (v
 The app asks for your club name (and optional logo), your city and lake, and the club members. Everything can be changed later in **Settings**.
 
 ## Shared Google Sheet (optional)
-Settings › Shared Sheet explains the one-time Apps Script setup. Anyone with the web-app URL can read and add rows, so share it only inside the club.
+Settings › Shared Sheet explains the one-time Apps Script setup. Then connect the other phones with the QR code or share link on the same page. The app syncs by itself when it opens, when it comes back to the screen and a few minutes after a dip (dips saved without signal are retried). Anyone with the web-app URL can read and add rows, so share it only inside the club.
 
 ## Water data feed
 Browsers are not allowed to read the Alplakes API directly, so `.github/workflows/water-data.yml` runs every hour, asks the service which 3D lakes it offers, fetches each lake's surface-temperature grid (now and the next 48 h) and publishes `index.json` plus one `lakes/<key>.json` per lake on the `data` branch. The app reads them from `raw.githubusercontent.com/<owner>/<repo>/data/…`, so it works for any lake in the Alplakes service without any setup per club. Lakes outside the service use hand-entered temperatures. Forks: enable Actions once in the repo's Actions tab.
@@ -25,4 +25,4 @@ Browsers are not allowed to read the Alplakes API directly, so `.github/workflow
 Lake temperature: [Alplakes](https://www.alplakes.eawag.ch) (EPFL, Eawag; simulated data). Measuring stations: BAFU via [existenz.ch](https://api.existenz.ch). Weather and place search: [Open-Meteo](https://open-meteo.com).
 
 ## License
-GPL-3.0 – see `LICENSE`. Icons: [Tabler Icons](https://tabler.io/icons) (MIT). Map: [Leaflet](https://leafletjs.com) (BSD-2, in `lib/`) with © OpenStreetMap contributors.
+GPL-3.0 – see `LICENSE`. Icons: [Tabler Icons](https://tabler.io/icons) (MIT). QR codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT, in `lib/`). Map: [Leaflet](https://leafletjs.com) (BSD-2, in `lib/`) with © OpenStreetMap contributors.

@@ -5,6 +5,9 @@
 - The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.
 - Settings › Dip defaults › Dip timer shows: choose Time in the water (counts up) or Countdown to target. Both turn green at the target.
 - Tap the time itself to stop (same as the STOP button, which is now below it).
+- Shared sheet: the app now syncs by itself when it opens, when it comes back to the screen and within a few minutes after a dip. Dips saved without signal are uploaded later.
+- Home screen shows the sync status (Synced 2 min ago, or dips waiting). Tap it to sync now.
+- Settings › Shared Sheet › Connect another phone: a QR code and a share link connect the other phone to the same sheet, no copying of the web app URL.
 
 ## v2.3.1 (2026-12-05)
 - New: Conditions › Plan a dip – 7-day forecast with the best time to enter the water on each day (daylight only; weighs feels-like temperature, rain, wind and thunderstorms) and the expected water temperature. Share the chosen time with a buddy.
