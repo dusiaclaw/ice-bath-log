@@ -4,6 +4,7 @@
   "notes": [
     "The dip timer is much bigger, so it is easy to read from the water.",
     "The dip timer now counts up from 00:00 and turns green when the target time is reached. The target is shown below it.",
+    "Settings › Dip defaults › Dip timer shows: choose Time in the water (counts up) or Countdown to target. Both turn green at the target.",
     "Tap the time itself to stop (same as the STOP button, which is now below it)."
   ]
 }

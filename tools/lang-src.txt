@@ -148,6 +148,11 @@ Total ||| Total ||| Total ||| Totale
 Target {0} ||| Ziel {0} ||| Objectif {0} ||| Obiettivo {0}
 Target {0} ✓ · +{1} ||| Ziel {0} ✓ · +{1} ||| Objectif {0} ✓ · +{1} ||| Obiettivo {0} ✓ · +{1}
 Tap the time to stop ||| Tippe auf die Zeit zum Stoppen ||| Touche le temps pour arrêter ||| Tocca il tempo per fermare
+Dip timer shows ||| Der Timer zeigt ||| Le chrono affiche ||| Il timer mostra
+Time in the water ||| Zeit im Wasser ||| Temps dans l’eau ||| Tempo in acqua
+Countdown to target ||| Countdown bis zum Ziel ||| Compte à rebours jusqu’à l’objectif ||| Conto alla rovescia fino all’obiettivo
+Counts down to the target, then shows the extra time in green. ||| Zählt bis zum Ziel herunter und zeigt dann die Extrazeit in Grün. ||| Décompte jusqu’à l’objectif, puis affiche le temps en plus en vert. ||| Conta alla rovescia fino all’obiettivo, poi mostra il tempo extra in verde.
+Counts up from 00:00 and turns green when the target is reached. ||| Zählt ab 00:00 hoch und wird grün, wenn das Ziel erreicht ist. ||| Compte à partir de 00:00 et passe au vert quand l’objectif est atteint. ||| Conta da 00:00 e diventa verde quando l’obiettivo è raggiunto.
 STOP ||| STOPP ||| STOP ||| STOP
 Nice one! 🎉 ||| Super! 🎉 ||| Bravo ! 🎉 ||| Bravo! 🎉
 Time in the water (mm:ss) ||| Zeit im Wasser (mm:ss) ||| Temps dans l’eau (mm:ss) ||| Tempo in acqua (mm:ss)
