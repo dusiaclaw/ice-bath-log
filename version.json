@@ -1,8 +1,9 @@
 {
-  "version": "2.4.4",
+  "version": "2.4.5",
   "date": "2026-12-06",
   "notes": [
-    "New: edit a saved dip in History (pencil button). Add or remove people, change each person's time and Standing/Swimming, the date and time, the temperatures, the feeling and the notes.",
-    "Dips from the other phones can be edited too. With a shared sheet, the changed dip replaces the old one there (the old rows move to the Archived tab), and the other phones get the change at their next sync."
+    "New: weather and wind for each dip. The wrap-up screen shows weather icons (☀️ 🌤️ ☁️ 🌫️ 🌧️ 🌨️ ⛈️) and Calm / Light wind / Windy / Strong wind, already set from the forecast – tap to change. They can also be changed later with the pencil in History.",
+    "History shows the weather and wind of each dip.",
+    "Shared sheet: new columns weather, windLevel and windKmh. Needs the new sheet script (version 5): Settings › Shared Sheet shows how to update it. The URL stays the same."
   ]
 }
