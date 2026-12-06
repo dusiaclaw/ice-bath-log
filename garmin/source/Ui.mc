@@ -45,6 +45,28 @@ module Ui {
         return (h * (0.365 + 0.27 * i)).toNumber();
     }
 
+    // Three rows (settings): which one is at y? -1 = none.
+    function rowAt3(y, h) {
+        var f = y.toFloat() / h;
+        if (f < 0.17 || f >= 0.87) { return -1; }
+        var i = ((f - 0.17) / 0.23).toNumber();
+        return i > 2 ? 2 : i;
+    }
+
+    function drawRow3(dc, w, h, i, selected) {
+        var y = (h * (0.19 + 0.23 * i)).toNumber();
+        var rh = (h * 0.20).toNumber();
+        var x = (w * 0.16).toNumber();
+        dc.setColor(selected ? ICE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(selected ? 4 : 2);
+        dc.drawRoundedRectangle(x, y, w - 2 * x, rh, 10);
+        dc.setPenWidth(1);
+    }
+
+    function rowCenter3(h, i) {
+        return (h * (0.29 + 0.23 * i)).toNumber();
+    }
+
     function inQueue(id) {
         return id != null && Queue.ids().indexOf(id) >= 0;
     }

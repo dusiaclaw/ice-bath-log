@@ -40,13 +40,17 @@ class MenuDelegate extends WatchUi.BehaviorDelegate {
         if (i == 0) {
             WatchUi.pushView(new IceBathView(), new IceBathDelegate(), WatchUi.SLIDE_LEFT);
         } else {
-            WatchUi.pushView(new SettingsView(), new SettingsDelegate(), WatchUi.SLIDE_LEFT);
+            var s = new SettingsView();
+            WatchUi.pushView(s, new SettingsDelegate(s), WatchUi.SLIDE_LEFT);
         }
         return true;
     }
 
+    // A tap on the screen also arrives as "select" (first). Ignore it here, so
+    // taps reach onTap (which knows where you tapped) and the button reaches
+    // onKey(KEY_ENTER).
     function onSelect() {
-        return open(view.sel);
+        return false;
     }
 
     function onKey(evt) {

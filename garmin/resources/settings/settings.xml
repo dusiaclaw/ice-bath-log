@@ -17,6 +17,9 @@
     <setting propertyKey="@Properties.targetSec" title="@Strings.SetTarget">
         <settingConfig type="numeric" min="0" max="1800"/>
     </setting>
+    <setting propertyKey="@Properties.recoverySec" title="@Strings.SetRecovery">
+        <settingConfig type="numeric" min="0" max="600"/>
+    </setting>
     <setting propertyKey="@Properties.recordActivity" title="@Strings.SetRecord">
         <settingConfig type="boolean"/>
     </setting>

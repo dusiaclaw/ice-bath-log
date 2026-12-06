@@ -8,15 +8,19 @@ class IceBathDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
     }
 
-    // START (vivoactive 4: upper button; fenix: START/STOP)
+    // A tap on the screen also arrives as "select" (first). Ignore it here, so
+    // taps reach onTap (which knows where you tapped) and the button reaches
+    // onKey(KEY_ENTER).
     function onSelect() {
-        return step();
+        return false;
     }
 
     // one button step; when the dip ends, move to the result screen
     hidden function step() {
         var r = gModel.primary();
-        if (gModel.state == ST_DONE) {
+        if (gModel.state == ST_RECOVERY) {
+            WatchUi.switchToView(new RecoveryView(), new RecoveryDelegate(), WatchUi.SLIDE_IMMEDIATE);
+        } else if (gModel.state == ST_DONE) {
             WatchUi.switchToView(new DoneView(), new DoneDelegate(), WatchUi.SLIDE_IMMEDIATE);
         }
         return r;

@@ -92,17 +92,23 @@ class UploadView extends WatchUi.View {
 
 class UploadDelegate extends WatchUi.BehaviorDelegate {
 
-    function initialize() {
+    hidden var view;
+
+    function initialize(v) {
         BehaviorDelegate.initialize();
+        view = v;
     }
 
     hidden function leave() {
-        (WatchUi.getCurrentView()[0] as UploadView).close();
+        view.close();
         return true;
     }
 
+    // A tap on the screen also arrives as "select" (first). Ignore it here, so
+    // taps reach onTap (which knows where you tapped) and the button reaches
+    // onKey(KEY_ENTER).
     function onSelect() {
-        return leave();
+        return false;
     }
 
     function onKey(evt) {

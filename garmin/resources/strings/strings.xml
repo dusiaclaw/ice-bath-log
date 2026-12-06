@@ -4,7 +4,8 @@
     <string id="SetServer">Club server (https://.../api)</string>
     <string id="SetKeyId">Watch key id</string>
     <string id="SetKeySecret">Watch key secret</string>
-    <string id="SetPrep">Walk-to-water countdown (seconds, 0 = none)</string>
+    <string id="SetPrep">Baseline + walk countdown (seconds, 0 = none)</string>
     <string id="SetTarget">Target time in water (seconds, 0 = none)</string>
+    <string id="SetRecovery">Recovery time after the dip (seconds, 0 = none)</string>
     <string id="SetRecord">Also save as Garmin activity</string>
 </strings>

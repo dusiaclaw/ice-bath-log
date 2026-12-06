@@ -13,6 +13,7 @@ enum {
     ST_IDLE,   // start screen
     ST_PREP,   // walk-to-water countdown
     ST_WATER,  // in the water, clock running
+    ST_RECOVERY, // out of the water, heart rate recovery countdown
     ST_DONE    // out, summary: save or discard
 }
 
@@ -20,6 +21,8 @@ enum {
 class DipModel {
 
     const MAX_SAMPLES = 360;   // keeps one stored dip well under the storage limit
+    const MAX_PRE = 300;       // newest 5 min of the walk
+    const MAX_POST = 600;      // up to 10 min of recovery
 
     var state = ST_IDLE;
     var hr = null;             // latest heart rate, null when the sensor has none
@@ -27,8 +30,17 @@ class DipModel {
     var waterSec = 0;
     var targetHit = false;
     var samples = [];          // in-water HR, one per second, 0 = no reading
+    var preSamples = [];       // HR while walking to the water, one per second, 0 = no reading
+    var postSamples = [];      // HR after STOP (recovery), one per second, 0 = no reading
     var hrEntry = null;        // HR at the moment of entering the water
     var lastDipId = null;      // id of the dip saved last (to follow its upload)
+    var recTarget = 0;         // recovery seconds chosen for this dip
+    var dialogOpen = false;    // the "discard?" question is on top of the recovery screen
+    var baseline = null;       // resting HR from "baseline + walk" (median), set at STOP
+    var backSec = null;        // recovery second when the HR was back near the baseline
+    hidden var nearRun = 0;    // consecutive recovery seconds at or below baseline + BACK_MARGIN
+    hidden var wasAbove = false; // HR was above baseline + BACK_MARGIN during recovery (else no buzz)
+    const BACK_MARGIN = 10;    // "back to baseline" = within 10 bpm (same rule as the phone app)
 
     hidden var timer;
     hidden var session = null;
@@ -59,6 +71,10 @@ class DipModel {
             hr = ai.currentHeartRate;
         }
         if (state == ST_PREP) {
+            preSamples.add(hr == null ? 0 : hr);
+            if (preSamples.size() > MAX_PRE) {
+                preSamples = preSamples.slice(preSamples.size() - MAX_PRE, null);
+            }
             prepLeft -= 1;
             if (prepLeft <= 0) {
                 enterWater();
@@ -72,6 +88,25 @@ class DipModel {
                 buzz(3);
             } else if (waterSec > 0 && waterSec % 60 == 0) {
                 buzz(1);
+            }
+        } else if (state == ST_RECOVERY) {
+            postSamples.add(hr == null ? 0 : hr);
+            if (backSec == null && baseline != null) {
+                if (hr != null && hr > 0 && hr <= baseline + BACK_MARGIN) {
+                    nearRun += 1;
+                    if (nearRun >= 3) {          // 3 s in a row, so one odd reading does not count
+                        backSec = postSamples.size() - 3;
+                        if (wasAbove) {          // already at baseline when getting out: no buzz
+                            buzz(2);
+                        }
+                    }
+                } else {
+                    nearRun = 0;
+                    if (hr != null && hr > 0) { wasAbove = true; }
+                }
+            }
+            if (postSamples.size() >= recTarget) {
+                endRecovery(true);
             }
         } else if (state == ST_IDLE) {
             // retry pending uploads every two minutes while the app is open
@@ -112,6 +147,8 @@ class DipModel {
 
     function begin() {
         samples = [];
+        preSamples = [];
+        postSamples = [];
         waterSec = 0;
         targetHit = false;
         hrEntry = null;
@@ -140,11 +177,31 @@ class DipModel {
 
     function stop() {
         waterSec = (System.getTimer() - waterStartMs) / 1000;
-        state = ST_DONE;
+        recTarget = Settings.recoverySec();
+        if (recTarget > MAX_POST) { recTarget = MAX_POST; }
+        baseline = calcBaseline();
+        backSec = null;
+        nearRun = 0;
+        wasAbove = false;
+        state = recTarget > 0 ? ST_RECOVERY : ST_DONE;
         if (session != null && session.isRecording()) {
             session.stop();
         }
         buzz(2);
+    }
+
+    // Recovery over (time up, or ended early with the button): show the result.
+    function endRecovery(buzzIt) {
+        if (state != ST_RECOVERY) {
+            return;
+        }
+        state = ST_DONE;
+        if (buzzIt) {
+            buzz(1);
+        }
+        if (!dialogOpen) {
+            WatchUi.switchToView(new DoneView(), new DoneDelegate(), WatchUi.SLIDE_IMMEDIATE);
+        }
     }
 
     function cancelPrep() {
@@ -183,7 +240,7 @@ class DipModel {
         if (state == ST_WATER) {
             stop();
         }
-        if (state == ST_DONE) {
+        if (state == ST_DONE || state == ST_RECOVERY) {
             save();
         } else if (state == ST_PREP) {
             discardSession();
@@ -224,6 +281,22 @@ class DipModel {
 
     // ---- internals ------------------------------------------------------
 
+    // "a,b,c" of all values (no downsampling). Built in chunks of 20 so the
+    // long string comes from few concatenations, not one per value.
+    hidden function joinAll(a) {
+        var out = "";
+        var n = a.size();
+        for (var i = 0; i < n; i += 20) {
+            var chunk = "";
+            var e = i + 20 < n ? i + 20 : n;
+            for (var j = i; j < e; j++) {
+                chunk += (j == i ? "" : ",") + a[j].toString();
+            }
+            out += (i == 0 ? "" : ",") + chunk;
+        }
+        return out;
+    }
+
     hidden function startSession() {
         session = null;
         if (!Settings.recordActivity() || !(Toybox has :ActivityRecording)) {
@@ -249,6 +322,28 @@ class DipModel {
             session.discard();
             session = null;
         }
+    }
+
+    // Median of the last 30 readings of "baseline + walk" (at least 10 readings),
+    // else the heart rate at entry; null when there is none.
+    hidden function calcBaseline() {
+        var a = [];
+        var n = preSamples.size();
+        for (var i = (n > 30 ? n - 30 : 0); i < n; i++) {
+            if (preSamples[i] > 0) { a.add(preSamples[i]); }
+        }
+        if (a.size() < 10) {
+            return (hrEntry != null && hrEntry > 0) ? hrEntry : null;
+        }
+        // insertion sort (at most 30 values)
+        for (var i = 1; i < a.size(); i++) {
+            var v = a[i];
+            var j = i - 1;
+            while (j >= 0 && a[j] > v) { a[j + 1] = a[j]; j -= 1; }
+            a[j + 1] = v;
+        }
+        var m = a.size() / 2;
+        return a.size() % 2 == 1 ? a[m] : (a[m - 1] + a[m]) / 2;
     }
 
     hidden function buzz(times) {
@@ -302,7 +397,10 @@ class DipModel {
             "hrEntry" => hrEntry == null ? "" : hrEntry,
             "hrCoverage" => hrCoverage(),
             "hrStepSec" => step,
-            "hrSeries" => series
+            "hrSeries" => series,
+            "hrPre" => joinAll(preSamples),
+            "hrPost" => joinAll(postSamples),
+            "recoverySec" => postSamples.size()
         };
     }
 }

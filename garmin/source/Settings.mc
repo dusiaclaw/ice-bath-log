@@ -56,6 +56,14 @@ module Settings {
         return stored("targetSec", 300);
     }
 
+    function recoverySec() {
+        return stored("recoverySec", 120);
+    }
+
+    function setRecoverySec(v) {
+        Storage.setValue("recoverySec", v);
+    }
+
     function setPrepSec(v) {
         Storage.setValue("prepSec", v);
     }

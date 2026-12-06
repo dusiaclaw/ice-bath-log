@@ -60,7 +60,7 @@ class IceBathView extends WatchUi.View {
 
     hidden function drawPrep(dc, m, w, h) {
         var cx = w / 2;
-        text(dc, cx, h * 0.20, Graphics.FONT_SMALL, ICE, "WALK TO WATER");
+        text(dc, cx, h * 0.20, Graphics.FONT_SMALL, ICE, "BASELINE + WALK");
         text(dc, cx, h * 0.43, Graphics.FONT_NUMBER_THAI_HOT, Graphics.COLOR_WHITE, clock(m.prepLeft));
         drawHr(dc, cx, h * 0.67, m.hr, Graphics.FONT_NUMBER_MILD);
         text(dc, cx, h * 0.84, Graphics.FONT_TINY, DIM, "START = in now");

@@ -5,5 +5,6 @@
     <property id="keySecret" type="string"></property>
     <property id="prepSec" type="number">15</property>
     <property id="targetSec" type="number">300</property>
+    <property id="recoverySec" type="number">120</property>
     <property id="recordActivity" type="boolean">true</property>
 </properties>

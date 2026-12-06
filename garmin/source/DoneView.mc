@@ -54,8 +54,8 @@ class DoneView extends WatchUi.View {
         var pad = (y1 - y0) / 10;
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawLine(x0, y1 + 2, x1, y1 + 2);
-        dc.setColor(Ui.HR, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);   // bright on the dark screen
+        dc.setPenWidth(3);
         var px = -1;
         var py = 0;
         for (var i = 0; i < n; i++) {
@@ -107,12 +107,16 @@ class DoneDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
         gModel.save();
-        WatchUi.switchToView(new UploadView(gModel.lastDipId), new UploadDelegate(), WatchUi.SLIDE_IMMEDIATE);
+        var u = new UploadView(gModel.lastDipId);
+        WatchUi.switchToView(u, new UploadDelegate(u), WatchUi.SLIDE_IMMEDIATE);
         return true;
     }
 
+    // A tap on the screen also arrives as "select" (first). Ignore it here, so
+    // taps reach onTap (which knows where you tapped) and the button reaches
+    // onKey(KEY_ENTER).
     function onSelect() {
-        return save();
+        return false;
     }
 
     function onKey(evt) {
@@ -149,6 +153,7 @@ class DiscardDelegate extends WatchUi.ConfirmationDelegate {
     }
 
     function onResponse(response) {
+        gModel.dialogOpen = false;
         if (response == WatchUi.CONFIRM_YES) {
             gModel.discard();     // DoneView.onShow then closes itself
         }

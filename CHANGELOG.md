@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.7.0 (2026-12-06)
+- New: Statistics › Me has My heart rate (dips with heart rate, average, highest, lowest, at entry and a chart), My streak & achievements with funny new badges (Heart of Ice, Cool Cucumber and more) and a Monthly trophy: 8 dips in a month earn that month's trophy.
+- New: Statistics › Club has its own Club streak (weeks in which anybody dipped) and Club achievements such as Lone Wolf, BFF, Party Hardy, Polar Bear Club and Century Club. It no longer shows your own streak.
+- Club statistics also show the number of people and the average group size.
+- New: dip analysis for dips with heart rate – a collapsible Analysis card in History (cold shock, settle time, calm share, cold dose, recovery, with hints against your own average) and a coloured heart-rate curve with Shock / Control / Deep cold phases, the walk to the water before and the recovery after.
+- New: water-temperature zone on each dip (Cool, Cold, Icy) and an optional resting heart rate in Settings › Dip defaults, used as baseline when the watch has no baseline + walk reading.
+- Watch: the walk-to-water countdown is now Baseline + walk: it measures your resting heart rate before you get in. During Recovery the watch buzzes and shows when your heart rate is back near that baseline (within 10 bpm).
+- New: Statistics › Me › Getting used to the cold: cold shock and settle time per dip, with a trend, and your weekly cold dose.
+
 ## v2.6.0 (2026-12-06)
 - New: Statistics switches between Me (your own dips, from the phone and the watch) and Club (everybody).
 - History is now one list, newest first. Each dip shows how it was recorded: 📱 Phone or ⌚ Watch, with the heart rate.
