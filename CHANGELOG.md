@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.4.3 (2026-12-06)
+- New: Landscape button on the countdown and the dip timer. Put the phone sideways and the clock gets about half again as big. Tap Portrait to go back. Turning the phone with auto-rotate on gives the big clock too.
+- The home screen now fits on one screen without scrolling: the club logo and the buttons get smaller on short phones and bigger on tall ones.
+- New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.
+
 ## v2.4.2 (2026-12-05)
 - New: invite link. The master phone shares an invite (Settings › Club › Invite members). A new phone that opens it does not see the new-club questions: it loads the club from the shared sheet (name, logo, swimming spot, members, dip defaults and all past dips) and only asks who you are.
 - No link at hand? The first screen of a new phone has a field to paste the invite link.
