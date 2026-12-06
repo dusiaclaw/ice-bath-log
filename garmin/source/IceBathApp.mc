@@ -24,7 +24,8 @@ class IceBathApp extends Application.AppBase {
     }
 
     function getInitialView() {
-        return [new IceBathView(), new IceBathDelegate()];
+        var v = new MenuView();
+        return [v, new MenuDelegate(v)];
     }
 
     function onSettingsChanged() {

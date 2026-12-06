@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.6.0 (2026-12-06)
+- New: Statistics switches between Me (your own dips, from the phone and the watch) and Club (everybody).
+- History is now one list, newest first. Each dip shows how it was recorded: 📱 Phone or ⌚ Watch, with the heart rate.
+- New: Review entry. After a dip recorded with your Garmin watch the app asks you to review it, with air temperature, weather and wind already filled in for your swimming spot. Save, Later or Keep as is.
+- New: if you also recorded the dip with your phone, merge the watch heart rate into the phone dip.
+- Editing a dip now keeps its heart rate and the Watch label.
+
 ## v2.5.0 (2026-12-06)
 - New: the club's shared log moved from the Google Sheet to a private club server. Only invited phones and watches can read or write it.
 - Invite links now work once, on one phone, for 14 days. Share one from Settings › Club server, or show its QR code.

@@ -1,4 +1,6 @@
 using Toybox.Application.Properties;
+using Toybox.Application.Storage;
+using Toybox.Lang;
 
 // Values the user sets in the Garmin Connect phone app (Connect IQ app settings).
 module Settings {
@@ -36,12 +38,30 @@ module Settings {
         return get("keySecret", "").toString();
     }
 
+    // Walk-to-water and time-in-water are chosen on the watch (stored values
+    // win), else the properties default, else 0:15 / 5:00.
+    function stored(key, fallback) {
+        var v = Storage.getValue(key);
+        if (v == null || !(v instanceof Lang.Number)) {
+            v = get(key, fallback);
+        }
+        return v;
+    }
+
     function prepSec() {
-        return get("prepSec", 60);
+        return stored("prepSec", 15);
     }
 
     function targetSec() {
-        return get("targetSec", 180);
+        return stored("targetSec", 300);
+    }
+
+    function setPrepSec(v) {
+        Storage.setValue("prepSec", v);
+    }
+
+    function setTargetSec(v) {
+        Storage.setValue("targetSec", v);
     }
 
     function recordActivity() {

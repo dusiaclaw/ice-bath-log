@@ -10,21 +10,35 @@ class IceBathDelegate extends WatchUi.BehaviorDelegate {
 
     // START (vivoactive 4: upper button; fenix: START/STOP)
     function onSelect() {
-        return gModel.primary();
+        return step();
+    }
+
+    // one button step; when the dip ends, move to the result screen
+    hidden function step() {
+        var r = gModel.primary();
+        if (gModel.state == ST_DONE) {
+            WatchUi.switchToView(new DoneView(), new DoneDelegate(), WatchUi.SLIDE_IMMEDIATE);
+        }
+        return r;
+    }
+
+    // vivoactive 4: the upper button arrives only as a raw ENTER key, without
+    // a "select" behaviour, so it is caught here. On fenix it is START.
+    function onKey(evt) {
+        if (evt.getKey() == WatchUi.KEY_ENTER) {
+            return step();
+        }
+        return false;
     }
 
     // BACK (vivoactive 4: lower button; fenix: BACK/LAP)
     function onBack() {
         var st = gModel.state;
         if (st == ST_IDLE) {
-            return false;            // leave the app
+            WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);   // back to the menu
+            return true;
         } else if (st == ST_PREP) {
             gModel.cancelPrep();
-        } else if (st == ST_DONE) {
-            WatchUi.pushView(
-                new WatchUi.Confirmation("Discard this dip?"),
-                new DiscardDelegate(),
-                WatchUi.SLIDE_IMMEDIATE);
         }
         return true;                 // in the water: BACK does nothing
     }
@@ -41,26 +55,12 @@ class IceBathDelegate extends WatchUi.BehaviorDelegate {
     function onTap(evt) {
         var st = gModel.state;
         if (st == ST_IDLE) {
-            return gModel.primary();
+            return step();
         }
         return true;
     }
 
     function onSwipe(evt) {
         return gModel.state != ST_IDLE;
-    }
-}
-
-class DiscardDelegate extends WatchUi.ConfirmationDelegate {
-
-    function initialize() {
-        ConfirmationDelegate.initialize();
-    }
-
-    function onResponse(response) {
-        if (response == WatchUi.CONFIRM_YES) {
-            gModel.discard();
-        }
-        return true;
     }
 }

@@ -28,13 +28,14 @@ class DipModel {
     var targetHit = false;
     var samples = [];          // in-water HR, one per second, 0 = no reading
     var hrEntry = null;        // HR at the moment of entering the water
+    var lastDipId = null;      // id of the dip saved last (to follow its upload)
 
     hidden var timer;
     hidden var session = null;
     hidden var waterStartMs = 0;
     hidden var waterStart = null;  // Time.Moment
     hidden var idleTicks = 0;
-    hidden var lastPressMs = -10000;
+    hidden var lastPressMs = null;
 
     function initialize() {
         try {
@@ -86,9 +87,14 @@ class DipModel {
     function primary() {
         // one press = one step, even if the button bounces or a wet finger
         // presses twice
+        // (System.getTimer() counts from boot and turns negative after ~25 days,
+        // so only the difference is used, never a fixed start value)
         var now = System.getTimer();
-        if (now - lastPressMs < 800) {
-            return true;
+        if (lastPressMs != null) {
+            var d = now - lastPressMs;
+            if (d >= 0 && d < 800) {
+                return true;
+            }
         }
         lastPressMs = now;
         if (state == ST_IDLE) {
@@ -152,7 +158,9 @@ class DipModel {
             session.save();
             session = null;
         }
-        Queue.add(buildRow());
+        var row = buildRow();
+        lastDipId = row["dipId"];
+        Queue.add(row);
         state = ST_IDLE;
         gUploader.flush();
     }
