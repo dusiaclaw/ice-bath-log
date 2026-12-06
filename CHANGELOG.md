@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.5.0 (2026-12-06)
+- New: the club's shared log moved from the Google Sheet to a private club server. Only invited phones and watches can read or write it.
+- Invite links now work once, on one phone, for 14 days. Share one from Settings › Club server, or show its QR code.
+- Phones that used the Sheet: open a new invite link from your club. Your dips are uploaded when you connect.
+- New: dips recorded with the Garmin watch app show up in History with heart rate (average, max, min and a small curve).
+- The Apps Script setup is gone.
+
 ## v2.4.5 (2026-12-06)
 - New: weather and wind for each dip. The wrap-up screen shows weather icons (☀️ 🌤️ ☁️ 🌫️ 🌧️ 🌨️ ⛈️) and Calm / Light wind / Windy / Strong wind, already set from the forecast – tap to change. They can also be changed later with the pencil in History.
 - History shows the weather and wind of each dip.

@@ -1,0 +1,300 @@
+using Toybox.Activity;
+using Toybox.ActivityRecording;
+using Toybox.Attention;
+using Toybox.Lang;
+using Toybox.Sensor;
+using Toybox.System;
+using Toybox.Time;
+using Toybox.Time.Gregorian;
+using Toybox.Timer;
+using Toybox.WatchUi;
+
+enum {
+    ST_IDLE,   // start screen
+    ST_PREP,   // walk-to-water countdown
+    ST_WATER,  // in the water, clock running
+    ST_DONE    // out, summary: save or discard
+}
+
+// The dip itself: state machine, clock, heart rate and the Garmin activity.
+class DipModel {
+
+    const MAX_SAMPLES = 360;   // keeps one stored dip well under the storage limit
+
+    var state = ST_IDLE;
+    var hr = null;             // latest heart rate, null when the sensor has none
+    var prepLeft = 0;
+    var waterSec = 0;
+    var targetHit = false;
+    var samples = [];          // in-water HR, one per second, 0 = no reading
+    var hrEntry = null;        // HR at the moment of entering the water
+
+    hidden var timer;
+    hidden var session = null;
+    hidden var waterStartMs = 0;
+    hidden var waterStart = null;  // Time.Moment
+    hidden var idleTicks = 0;
+    hidden var lastPressMs = -10000;
+
+    function initialize() {
+        try {
+            Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE]);
+            Sensor.enableSensorEvents(method(:onSensor));
+        } catch (e) {
+        }
+        timer = new Timer.Timer();
+        timer.start(method(:onTick), 1000, true);
+    }
+
+    function onSensor(info as Sensor.Info) as Void {
+        if (info != null && info.heartRate != null) {
+            hr = info.heartRate;
+        }
+    }
+
+    function onTick() as Void {
+        var ai = Activity.getActivityInfo();
+        if (ai != null && ai.currentHeartRate != null) {
+            hr = ai.currentHeartRate;
+        }
+        if (state == ST_PREP) {
+            prepLeft -= 1;
+            if (prepLeft <= 0) {
+                enterWater();
+            }
+        } else if (state == ST_WATER) {
+            waterSec = (System.getTimer() - waterStartMs) / 1000;
+            samples.add(hr == null ? 0 : hr);
+            var t = Settings.targetSec();
+            if (!targetHit && t > 0 && waterSec >= t) {
+                targetHit = true;
+                buzz(3);
+            } else if (waterSec > 0 && waterSec % 60 == 0) {
+                buzz(1);
+            }
+        } else if (state == ST_IDLE) {
+            // retry pending uploads every two minutes while the app is open
+            idleTicks += 1;
+            if (idleTicks % 120 == 0 && Queue.size() > 0) {
+                gUploader.flush();
+            }
+        }
+        WatchUi.requestUpdate();
+    }
+
+    // START button: the one button that moves the dip forward.
+    function primary() {
+        // one press = one step, even if the button bounces or a wet finger
+        // presses twice
+        var now = System.getTimer();
+        if (now - lastPressMs < 800) {
+            return true;
+        }
+        lastPressMs = now;
+        if (state == ST_IDLE) {
+            begin();
+        } else if (state == ST_PREP) {
+            enterWater();
+        } else if (state == ST_WATER) {
+            stop();
+        } else if (state == ST_DONE) {
+            save();
+        }
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    function begin() {
+        samples = [];
+        waterSec = 0;
+        targetHit = false;
+        hrEntry = null;
+        startSession();
+        var p = Settings.prepSec();
+        if (p > 0) {
+            prepLeft = p;
+            state = ST_PREP;
+            buzz(1);
+        } else {
+            enterWater();
+        }
+    }
+
+    function enterWater() {
+        state = ST_WATER;
+        waterStartMs = System.getTimer();
+        waterStart = Time.now();
+        waterSec = 0;
+        hrEntry = hr;
+        if (session != null && session.isRecording()) {
+            session.addLap();   // lap 1 = walk to water, lap 2 = in the water
+        }
+        buzz(2);
+    }
+
+    function stop() {
+        waterSec = (System.getTimer() - waterStartMs) / 1000;
+        state = ST_DONE;
+        if (session != null && session.isRecording()) {
+            session.stop();
+        }
+        buzz(2);
+    }
+
+    function cancelPrep() {
+        discardSession();
+        state = ST_IDLE;
+        WatchUi.requestUpdate();
+    }
+
+    function save() {
+        if (session != null) {
+            session.save();
+            session = null;
+        }
+        Queue.add(buildRow());
+        state = ST_IDLE;
+        gUploader.flush();
+    }
+
+    function discard() {
+        discardSession();
+        state = ST_IDLE;
+        WatchUi.requestUpdate();
+    }
+
+    // App is closing (or being closed by the system): never lose a dip.
+    function shutdown() {
+        if (timer != null) {
+            timer.stop();
+        }
+        try {
+            Sensor.enableSensorEvents(null);
+        } catch (e) {
+        }
+        if (state == ST_WATER) {
+            stop();
+        }
+        if (state == ST_DONE) {
+            save();
+        } else if (state == ST_PREP) {
+            discardSession();
+        }
+    }
+
+    // ---- statistics -----------------------------------------------------
+
+    // [avg, min, max] over samples with a reading, or nulls when none.
+    function hrStats() {
+        var sum = 0;
+        var n = 0;
+        var lo = null;
+        var hi = null;
+        for (var i = 0; i < samples.size(); i++) {
+            var v = samples[i];
+            if (v > 0) {
+                sum += v;
+                n += 1;
+                if (lo == null || v < lo) { lo = v; }
+                if (hi == null || v > hi) { hi = v; }
+            }
+        }
+        return [n > 0 ? (sum + n / 2) / n : null, lo, hi];
+    }
+
+    // Share of seconds with a heart-rate reading, 0..100.
+    function hrCoverage() {
+        if (samples.size() == 0) {
+            return 0;
+        }
+        var n = 0;
+        for (var i = 0; i < samples.size(); i++) {
+            if (samples[i] > 0) { n += 1; }
+        }
+        return n * 100 / samples.size();
+    }
+
+    // ---- internals ------------------------------------------------------
+
+    hidden function startSession() {
+        session = null;
+        if (!Settings.recordActivity() || !(Toybox has :ActivityRecording)) {
+            return;
+        }
+        try {
+            session = ActivityRecording.createSession({
+                :name => "Ice bath",
+                :sport => Activity.SPORT_GENERIC,
+                :subSport => Activity.SUB_SPORT_GENERIC
+            });
+            session.start();
+        } catch (e) {
+            session = null;
+        }
+    }
+
+    hidden function discardSession() {
+        if (session != null) {
+            if (session.isRecording()) {
+                session.stop();
+            }
+            session.discard();
+            session = null;
+        }
+    }
+
+    hidden function buzz(times) {
+        if (Attention has :backlight) {
+            try { Attention.backlight(true); } catch (e) { }
+        }
+        if (!(Attention has :vibrate)) {
+            return;
+        }
+        var p = [];
+        for (var i = 0; i < times; i++) {
+            if (i > 0) { p.add(new Attention.VibeProfile(0, 200)); }
+            p.add(new Attention.VibeProfile(100, 350));
+        }
+        Attention.vibrate(p);
+    }
+
+    // One dip in the row format of the Ice Bath Log phone app (same fields as
+    // its Sheet sync), plus the heart-rate fields.
+    hidden function buildRow() {
+        var t = waterStart != null ? waterStart : Time.now();
+        var g = Gregorian.info(t, Time.FORMAT_SHORT);
+        var secs = t.value();
+        var id = "w" + secs.toString();
+        var who = Settings.name();
+
+        // downsample long dips so the stored row stays small
+        var step = 1;
+        while (samples.size() / step > MAX_SAMPLES) {
+            step += 1;
+        }
+        var series = "";
+        for (var i = 0; i < samples.size(); i += step) {
+            series += (i == 0 ? "" : ",") + samples[i].toString();
+        }
+
+        var s = hrStats();
+        return {
+            "key" => id + "|" + who,
+            "dipId" => id,
+            "timestamp" => (secs.toLong() * 1000l).toString(),
+            "date" => g.year.format("%04d") + "-" + g.month.format("%02d") + "-" + g.day.format("%02d"),
+            "time" => g.hour.format("%02d") + ":" + g.min.format("%02d"),
+            "name" => who,
+            "seconds" => waterSec,
+            "style" => "",
+            "recordedBy" => "garmin",
+            "hrAvg" => s[0] == null ? "" : s[0],
+            "hrMin" => s[1] == null ? "" : s[1],
+            "hrMax" => s[2] == null ? "" : s[2],
+            "hrEntry" => hrEntry == null ? "" : hrEntry,
+            "hrCoverage" => hrCoverage(),
+            "hrStepSec" => step,
+            "hrSeries" => series
+        };
+    }
+}

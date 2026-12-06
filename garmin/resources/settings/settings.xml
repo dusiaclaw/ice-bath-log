@@ -1,0 +1,23 @@
+<settings>
+    <setting propertyKey="@Properties.name" title="@Strings.SetName">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.server" title="@Strings.SetServer">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.keyId" title="@Strings.SetKeyId">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.keySecret" title="@Strings.SetKeySecret">
+        <settingConfig type="password"/>
+    </setting>
+    <setting propertyKey="@Properties.prepSec" title="@Strings.SetPrep">
+        <settingConfig type="numeric" min="0" max="600"/>
+    </setting>
+    <setting propertyKey="@Properties.targetSec" title="@Strings.SetTarget">
+        <settingConfig type="numeric" min="0" max="1800"/>
+    </setting>
+    <setting propertyKey="@Properties.recordActivity" title="@Strings.SetRecord">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

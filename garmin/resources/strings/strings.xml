@@ -1,0 +1,10 @@
+<strings>
+    <string id="AppName">Ice Bath</string>
+    <string id="SetName">Your name (as in the Ice Bath Log app)</string>
+    <string id="SetServer">Club server (https://.../api)</string>
+    <string id="SetKeyId">Watch key id</string>
+    <string id="SetKeySecret">Watch key secret</string>
+    <string id="SetPrep">Walk-to-water countdown (seconds, 0 = none)</string>
+    <string id="SetTarget">Target time in water (seconds, 0 = none)</string>
+    <string id="SetRecord">Also save as Garmin activity</string>
+</strings>
