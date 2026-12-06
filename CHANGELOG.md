@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.4.4 (2026-12-06)
+- New: edit a saved dip in History (pencil button). Add or remove people, change each person's time and Standing/Swimming, the date and time, the temperatures, the feeling and the notes.
+- Dips from the other phones can be edited too. With a shared sheet, the changed dip replaces the old one there (the old rows move to the Archived tab), and the other phones get the change at their next sync.
+
 ## v2.4.3 (2026-12-06)
 - New: Landscape button on the countdown and the dip timer. Put the phone sideways and the clock gets about half again as big. Tap Portrait to go back. Turning the phone with auto-rotate on gives the big clock too.
 - The home screen now fits on one screen without scrolling: the club logo and the buttons get smaller on short phones and bigger on tall ones.

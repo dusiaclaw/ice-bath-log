@@ -710,7 +710,21 @@ window.I18N={
 "Portrait": "Hochformat",
 "New: Landscape button on the countdown and the dip timer. Put the phone sideways and the clock gets about half again as big. Tap Portrait to go back. Turning the phone with auto-rotate on gives the big clock too.": "Neu: Querformat-Knopf beim Countdown und beim Bad-Timer. Leg das Handy quer, dann wird die Uhr etwa anderthalbmal so gross. Mit Hochformat geht es zurück. Mit automatischem Drehen reicht es auch, das Handy zu drehen.",
 "The home screen now fits on one screen without scrolling: the club logo and the buttons get smaller on short phones and bigger on tall ones.": "Der Startbildschirm passt jetzt ohne Scrollen auf einen Bildschirm: Clublogo und Knöpfe werden auf kurzen Handys kleiner und auf hohen grösser.",
-"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Neues Bad und der Abschluss nach dem Bad sind kompakter und passen auf den meisten Handys ohne Scrollen. Zeit, Wasser- und Lufttemperatur stehen im Abschluss jetzt nebeneinander."
+"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Neues Bad und der Abschluss nach dem Bad sind kompakter und passen auf den meisten Handys ohne Scrollen. Zeit, Wasser- und Lufttemperatur stehen im Abschluss jetzt nebeneinander.",
+"Edit": "Bearbeiten",
+"Edit dip": "Eisbad bearbeiten",
+"Date and time": "Datum und Uhrzeit",
+"Add person": "Person hinzufügen",
+"Recorded on another phone. When you save, the changed dip is kept on this phone and replaces the old one in the shared sheet.": "Auf einem anderen Handy erfasst. Beim Speichern wird das geänderte Eisbad auf diesem Handy gespeichert und ersetzt das alte in der gemeinsamen Tabelle.",
+"New people get the longest time ({0}). Change it if needed.": "Neue Personen erhalten die längste Zeit ({0}). Bei Bedarf ändern.",
+"{0} is already in this dip": "{0} ist schon bei diesem Eisbad dabei",
+"Add at least one person": "Mindestens eine Person hinzufügen",
+"Enter a valid time for {0}": "Gültige Zeit für {0} eingeben",
+"Enter a valid date": "Gültiges Datum eingeben",
+"Update the sheet script first": "Zuerst das Tabellen-Skript aktualisieren",
+"Your sheet uses an older script that cannot replace a dip. Update it in Settings › Shared Sheet, then edit the dip again.": "Deine Tabelle nutzt ein älteres Skript, das kein Eisbad ersetzen kann. Aktualisiere es unter Einstellungen › Gemeinsame Tabelle und bearbeite das Eisbad dann erneut.",
+"New: edit a saved dip in History (pencil button). Add or remove people, change each person's time and Standing/Swimming, the date and time, the temperatures, the feeling and the notes.": "Neu: gespeicherte Eisbäder im Verlauf bearbeiten (Stift-Knopf). Personen hinzufügen oder entfernen, Zeit und Stehen/Schwimmen pro Person, Datum und Uhrzeit, Temperaturen, Gefühl und Notizen ändern.",
+"Dips from the other phones can be edited too. With a shared sheet, the changed dip replaces the old one there (the old rows move to the Archived tab), and the other phones get the change at their next sync.": "Auch Eisbäder der anderen Handys lassen sich bearbeiten. Mit gemeinsamer Tabelle ersetzt das geänderte Eisbad dort das alte (die alten Zeilen kommen in den Tab Archived), und die anderen Handys erhalten die Änderung beim nächsten Abgleich."
 },
 "fr": {
 "Home": "Accueil",
@@ -1422,7 +1436,21 @@ window.I18N={
 "Portrait": "Portrait",
 "New: Landscape button on the countdown and the dip timer. Put the phone sideways and the clock gets about half again as big. Tap Portrait to go back. Turning the phone with auto-rotate on gives the big clock too.": "Nouveau : bouton Paysage sur le compte à rebours et le chrono de baignade. Pose le téléphone à l’horizontale et l’horloge devient environ une fois et demie plus grande. Touche Portrait pour revenir. Avec la rotation automatique, il suffit aussi de tourner le téléphone.",
 "The home screen now fits on one screen without scrolling: the club logo and the buttons get smaller on short phones and bigger on tall ones.": "L’écran d’accueil tient maintenant sur un seul écran sans défiler : le logo du club et les boutons rapetissent sur les petits téléphones et grandissent sur les grands.",
-"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Nouvelle baignade et l’écran de fin sont plus compacts et tiennent sans défiler sur la plupart des téléphones. Le temps et les températures de l’eau et de l’air sont maintenant côte à côte."
+"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Nouvelle baignade et l’écran de fin sont plus compacts et tiennent sans défiler sur la plupart des téléphones. Le temps et les températures de l’eau et de l’air sont maintenant côte à côte.",
+"Edit": "Modifier",
+"Edit dip": "Modifier le bain",
+"Date and time": "Date et heure",
+"Add person": "Ajouter une personne",
+"Recorded on another phone. When you save, the changed dip is kept on this phone and replaces the old one in the shared sheet.": "Enregistré sur un autre téléphone. En enregistrant, le bain modifié est gardé sur ce téléphone et remplace l’ancien dans la feuille partagée.",
+"New people get the longest time ({0}). Change it if needed.": "Les nouvelles personnes reçoivent le temps le plus long ({0}). Modifie-le si besoin.",
+"{0} is already in this dip": "{0} fait déjà partie de ce bain",
+"Add at least one person": "Ajoute au moins une personne",
+"Enter a valid time for {0}": "Saisis un temps valable pour {0}",
+"Enter a valid date": "Saisis une date valable",
+"Update the sheet script first": "Mets d’abord à jour le script de la feuille",
+"Your sheet uses an older script that cannot replace a dip. Update it in Settings › Shared Sheet, then edit the dip again.": "Ta feuille utilise un ancien script qui ne peut pas remplacer un bain. Mets-le à jour dans Paramètres › Feuille partagée, puis modifie le bain à nouveau.",
+"New: edit a saved dip in History (pencil button). Add or remove people, change each person's time and Standing/Swimming, the date and time, the temperatures, the feeling and the notes.": "Nouveau : modifie un bain enregistré dans l’Historique (bouton crayon). Ajoute ou retire des personnes, change le temps et Debout/Nage de chacun, la date et l’heure, les températures, le ressenti et les notes.",
+"Dips from the other phones can be edited too. With a shared sheet, the changed dip replaces the old one there (the old rows move to the Archived tab), and the other phones get the change at their next sync.": "Les bains des autres téléphones peuvent aussi être modifiés. Avec une feuille partagée, le bain modifié y remplace l’ancien (les anciennes lignes vont dans l’onglet Archived), et les autres téléphones reçoivent le changement à leur prochaine synchronisation."
 },
 "it": {
 "Home": "Home",
@@ -2134,6 +2162,20 @@ window.I18N={
 "Portrait": "Verticale",
 "New: Landscape button on the countdown and the dip timer. Put the phone sideways and the clock gets about half again as big. Tap Portrait to go back. Turning the phone with auto-rotate on gives the big clock too.": "Novità: pulsante Orizzontale sul conto alla rovescia e sul timer del bagno. Metti il telefono di lato e l’orologio diventa circa una volta e mezza più grande. Tocca Verticale per tornare. Con la rotazione automatica basta anche girare il telefono.",
 "The home screen now fits on one screen without scrolling: the club logo and the buttons get smaller on short phones and bigger on tall ones.": "La schermata iniziale ora sta in un solo schermo senza scorrere: logo del club e pulsanti diventano più piccoli sui telefoni bassi e più grandi su quelli alti.",
-"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Nuovo bagno e la schermata di fine sono più compatti e sulla maggior parte dei telefoni stanno senza scorrere. Tempo, temperatura dell’acqua e dell’aria ora sono affiancati."
+"New dip and the dip wrap-up screen are more compact, so on most phones they fit without scrolling. Time, water and air temperature on the wrap-up now sit side by side.": "Nuovo bagno e la schermata di fine sono più compatti e sulla maggior parte dei telefoni stanno senza scorrere. Tempo, temperatura dell’acqua e dell’aria ora sono affiancati.",
+"Edit": "Modifica",
+"Edit dip": "Modifica bagno",
+"Date and time": "Data e ora",
+"Add person": "Aggiungi persona",
+"Recorded on another phone. When you save, the changed dip is kept on this phone and replaces the old one in the shared sheet.": "Registrato su un altro telefono. Salvando, il bagno modificato resta su questo telefono e sostituisce quello vecchio nel foglio condiviso.",
+"New people get the longest time ({0}). Change it if needed.": "Le nuove persone ricevono il tempo più lungo ({0}). Modificalo se serve.",
+"{0} is already in this dip": "{0} è già in questo bagno",
+"Add at least one person": "Aggiungi almeno una persona",
+"Enter a valid time for {0}": "Inserisci un tempo valido per {0}",
+"Enter a valid date": "Inserisci una data valida",
+"Update the sheet script first": "Aggiorna prima lo script del foglio",
+"Your sheet uses an older script that cannot replace a dip. Update it in Settings › Shared Sheet, then edit the dip again.": "Il tuo foglio usa uno script vecchio che non può sostituire un bagno. Aggiornalo in Impostazioni › Foglio condiviso, poi modifica di nuovo il bagno.",
+"New: edit a saved dip in History (pencil button). Add or remove people, change each person's time and Standing/Swimming, the date and time, the temperatures, the feeling and the notes.": "Novità: modifica un bagno salvato nella Cronologia (pulsante matita). Aggiungi o togli persone, cambia tempo e In piedi/Nuoto di ciascuno, data e ora, temperature, sensazione e note.",
+"Dips from the other phones can be edited too. With a shared sheet, the changed dip replaces the old one there (the old rows move to the Archived tab), and the other phones get the change at their next sync.": "Si possono modificare anche i bagni degli altri telefoni. Con un foglio condiviso, il bagno modificato sostituisce quello vecchio (le righe vecchie vanno nella scheda Archived) e gli altri telefoni ricevono la modifica alla prossima sincronizzazione."
 }
 };
